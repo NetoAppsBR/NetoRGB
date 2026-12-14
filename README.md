@@ -10,11 +10,8 @@
 
 [Baixar agora](#-download) • [Recursos](#-recursos) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Apoie o projeto](#-apoie-o-projeto)
 
-<!--
-  DICA: Tire um print bonito da tela do Neto RGB, suba a imagem no GitHub
-  e troque o link abaixo para o programa aparecer logo na capa!
-  ![Captura de tela do Neto RGB](link-da-sua-imagem.png)
--->
+<br><br>
+<img src="preview.png" alt="Tela do Neto RGB" width="700">
 
 </div>
 
