@@ -108,12 +108,12 @@ Feche outros programas de controle RGB antes de usar o Neto RGB (como **iCUE**, 
 
 O **Neto RGB** é gratuito e feito de forma independente. Se o programa te ajudou e você quiser apoiar o desenvolvimento de novas versões e melhorias, qualquer contribuição faz diferença!
 
-<!--
-  Troque os links abaixo pelos seus (ou apague as linhas que não for usar):
--->
+![Pix](https://img.shields.io/badge/Apoiar_via-Pix-32BCAD?style=for-the-badge&logo=pix&logoColor=white)
 
-[![Apoiar via Pix / LivePix](https://img.shields.io/badge/Apoiar_via-Pix-32BCAD?style=for-the-badge&logo=pix&logoColor=white)](https://SEU-LINK-DO-PIX-OU-LIVEPIX)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Pague_um_caf%C3%A9-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/SEU-USUARIO)
+**Chave Pix (aleatória — clique no ícone à direita para copiar):**
+```text
+969c9844-a6cc-426d-a8fd-e718f8aabb32
+```
 
 > ⭐ **Não pode doar agora?** Deixar uma **Estrela (Star)** lá no topo da página já ajuda muito a divulgar o projeto!
 
