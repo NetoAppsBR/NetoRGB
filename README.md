@@ -4,20 +4,24 @@
 
 **Controle leve, simples e unificado para os LEDs RGB do seu PC no Windows.**
 
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-9.1.0-7c3aed?style=for-the-badge)](../../releases/latest)
+🇧🇷 **Português** | 🇺🇸 [English](README.en.md)
+
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-9.2.0-7c3aed?style=for-the-badge)](../../releases/latest)
 [![Plataforma](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/NetoAppsBR/NetoRGB/total?style=for-the-badge&label=downloads&color=16a34a)](../../releases)
+[![Downloads](https://img.shields.io/github/downloads/NetoAppsBR/NetoRGB/total?style=for-the-badge&label=downloads&color=16a34a&v=2)](../../releases)
 
 [Baixar agora](#-download) • [Recursos](#-recursos) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Apoie o projeto](#-apoie-o-projeto)
 
 <br><br>
 <img src="preview.png?v=2" alt="Tela do Neto RGB" width="850">
+
 </div>
 
 ---
 
 ## ✨ Recursos
 
+- **Português e Inglês:** detecta automaticamente o idioma do Windows, com opção para trocar manualmente em **Configurações**.
 - **Pronto para usar:** já vem com o **OpenRGB 1.1** embutido rodando em segundo plano (sem abrir janelas extras).
 - **15 efeitos de iluminação:** controle cores, brilho e animações com facilidade.
 - **Sincronizado ou individual:** aplique o mesmo visual em tudo de uma vez ou configure cada dispositivo separado na barra lateral.
@@ -33,7 +37,7 @@ Baixe a versão mais recente na aba **[Releases](../../releases/latest)**:
 
 | Versão | Arquivo | Recomendado para |
 | :--- | :--- | :--- |
-| **Instalador (Windows 64-bit)** | `NetoRGB9-Setup-9.1.0-x64.exe` | Quem quer instalar normalmente com atalho pronto |
+| **Instalador (Windows 64-bit)** | `NetoRGB9-Setup-9.2.0-x64.exe` | Quem quer instalar normalmente com atalho pronto |
 | **Portátil (ZIP)** | `NetoRGB9-Tester.zip` | Quem prefere só extrair e abrir, sem instalar nada |
 
 > **Aviso do Windows (SmartScreen):** como o programa ainda é independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"*. Basta clicar em **Mais informações** → **Executar assim mesmo**.
@@ -43,7 +47,7 @@ Baixe a versão mais recente na aba **[Releases](../../releases/latest)**:
 ## 🚀 Como usar
 
 ### Opção 1: Instalador (`.exe`)
-1. Baixe `NetoRGB9-Setup-9.1.0-x64.exe` na aba **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB9-Setup-9.2.0-x64.exe` na aba **[Releases](../../releases/latest)**.
 2. Execute o instalador e siga os passos na tela.
 3. Abra o **Neto RGB** pelo atalho criado.
 
@@ -70,7 +74,7 @@ Baixe a versão mais recente na aba **[Releases](../../releases/latest)**:
 Por segurança, o Neto RGB roda sem permissão de administrador — o que já funciona para teclados, mouses, headsets, controladoras USB e placas-mãe com controlador ARGB via USB.
 
 Memórias RAM RGB e placas-mãe mais antigas usam comunicação interna (`SMBus/I2C`), que no Windows exige permissão de administrador e o driver **PawnIO**:
-1. Instale o [PawnIO](https://pawnio.eu).
+1. Instale o [PawnIO](https://pawnio.eu) *(ou use o instalador `.exe` do Neto RGB com a opção de RAM ativada)*.
 2. Abra o OpenRGB manualmente como **Administrador** com a opção **SDK Server** ativada (porta `6742`).
 3. O Neto RGB detectará o OpenRGB aberto automaticamente.
 
