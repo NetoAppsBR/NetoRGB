@@ -11,8 +11,7 @@
 [Baixar agora](#-download) • [Recursos](#-recursos) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Apoie o projeto](#-apoie-o-projeto)
 
 <br><br>
-<img src="preview.png" alt="Tela do Neto RGB" width="700">
-
+<img src="preview.png?v=2" alt="Tela do Neto RGB" width="850">
 </div>
 
 ---
