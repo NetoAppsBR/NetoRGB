@@ -1,0 +1,39 @@
+Licença de Uso — Neto RGB
+Copyright (c) 2026 Neto (NetoAppsBR). Todos os direitos reservados.
+
+1. Uso permitido
+Você tem permissão para baixar, instalar e usar o Neto RGB gratuitamente
+para uso pessoal.
+
+2. Restrições
+Sem autorização prévia por escrito do autor, não é permitido:
+- Vender ou usar o Neto RGB para fins comerciais;
+- Redistribuir o programa como se fosse de sua autoria;
+- Modificar, descompilar ou alterar os arquivos do Neto RGB para
+  redistribuição.
+
+3. Isenção de garantia
+O programa é fornecido "como está", sem garantias de qualquer tipo. O autor
+não se responsabiliza por eventuais danos diretos ou indiretos decorrentes
+do uso ou da impossibilidade de uso do software.
+
+4. Componentes de terceiros (OpenRGB)
+Este pacote inclui o OpenRGB 1.1 portátil oficial, sem modificações,
+executado como processo separado. O OpenRGB é distribuído sob a licença
+GNU General Public License v2.0 (GPL-2.0) e não é coberto pelas restrições
+deste documento. A licença completa e as informações do código-fonte do
+OpenRGB estão incluídas na pasta "openrgb\" do pacote e na aba Releases
+deste repositório.
+
+----------------------------------------------------------------------
+
+English Summary
+Copyright (c) 2026 Neto (NetoAppsBR). All rights reserved.
+
+Neto RGB is free for personal use. Commercial use, resale, modification,
+or redistribution without prior written permission from the author is not
+permitted. This software is provided "as is", without warranty of any kind.
+
+Third-party notice: This package bundles unmodified OpenRGB 1.1 as a
+separate process, licensed under GPL-2.0 (see "openrgb\LICENSE" and the
+Releases section for license and source code details).
