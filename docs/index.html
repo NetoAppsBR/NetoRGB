@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetoRGB — Controle os LEDs RGB do PC no Windows (grátis)</title>
+  <meta name="description" content="NetoRGB: programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits). Em português, com 15 efeitos, perfis, aviso de conflitos e OpenRGB 1.1 incluído.">
+  <!-- Google Search Console: cole aqui a meta tag de verificação, se escolher esse método. -->
+  <link rel="canonical" href="https://netoappsbr.github.io/NetoRGB/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="NetoRGB">
+  <meta property="og:url" content="https://netoappsbr.github.io/NetoRGB/">
+  <meta property="og:title" content="NetoRGB — Controle os LEDs RGB do PC no Windows">
+  <meta property="og:description" content="Um programa só, simples e em português para controlar os LEDs RGB do PC no Windows 10 e 11. Grátis para uso pessoal.">
+  <meta property="og:image" content="https://netoappsbr.github.io/NetoRGB/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NetoRGB",
+    "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "9.2.1",
+    "inLanguage": ["pt-BR", "en"],
+    "description": "Programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits), com 15 efeitos e OpenRGB 1.1 incluído.",
+    "url": "https://netoappsbr.github.io/NetoRGB/",
+    "downloadUrl": "https://github.com/NetoAppsBR/NetoRGB/releases/latest",
+    "image": "https://netoappsbr.github.io/NetoRGB/preview.png",
+    "author": { "@type": "Person", "name": "Neto" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --surface: #131724;
+      --surface-alt: #191f30;
+      --border: #262e45;
+      --text: #eef1f8;
+      --muted: #a2acc4;
+      --accent: #7c3aed;
+      --accent-2: #06b6d4;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #181733 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: #a78bfa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 20, 0.8);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--text);
+    }
+    .brand span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { text-align: center; padding: 64px 0 40px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(124, 58, 237, 0.45);
+      color: #c4b5fd;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 14px; line-height: 1.15; }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #6d28d9);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .preview-wrap {
+      margin: 0 auto;
+      max-width: 900px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: var(--surface);
+    }
+    .preview-wrap img { display: block; width: 100%; height: auto; }
+
+    section { padding: 48px 0; border-top: 1px solid rgba(38, 46, 69, 0.6); }
+    h2 { font-size: 1.65rem; margin: 0 0 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .effects-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .notice {
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 10px;
+      padding: 16px 18px;
+      color: var(--text);
+      margin-top: 18px;
+      font-size: 0.95rem;
+    }
+    .pix-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .pix-box code {
+      font-family: Consolas, monospace;
+      font-size: 0.98rem;
+      color: #67e8f9;
+      word-break: break-all;
+    }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+    footer {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Neto<span>RGB</span></div>
+      <nav class="nav-links">
+        <a href="#recursos">Recursos</a>
+        <a href="#efeitos">Efeitos</a>
+        <a href="#download">Download</a>
+        <a href="#historia">História</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#apoie">Apoie</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top:none;">
+      <div class="badge">Versão 9.2.1 · Windows 10/11 (64-bit) · Grátis para uso pessoal</div>
+      <h1>Controle os LEDs RGB do seu PC sem complicação</h1>
+      <p class="subtitle">
+        Um programa só, simples e em português, para os aparelhos RGB do seu PC compatíveis com o OpenRGB: teclado, mouse, headset, ventoinhas, placa-mãe e outros.
+        Já vem pronto no modo Unificado com o OpenRGB 1.1 incluído — é abrir e usar.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/latest">Baixar Instalador (.exe)</a>
+        <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/latest">Baixar Versão Portátil (.zip)</a>
+        <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB">Ver no GitHub</a>
+      </div>
+      <div class="preview-wrap">
+        <img src="preview.png" alt="Interface principal do NetoRGB">
+      </div>
+    </section>
+
+    <section id="recursos">
+      <h2>Principais recursos</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Pronto na primeira abertura</h3>
+          <p>Não precisa ativar nada nas Configurações. O OpenRGB 1.1 incluído inicia automaticamente em segundo plano e detecta seus dispositivos em alguns segundos.</p>
+        </div>
+        <div class="card">
+          <h3>Perfis e restauração automática</h3>
+          <p>Salve suas combinações de cores em perfis e ative "Restaurar último perfil ao abrir".</p>
+        </div>
+        <div class="card">
+          <h3>Aviso de conflitos ao abrir</h3>
+          <p>Detecta automaticamente se programas como iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion ou NGENUITY estão rodando e avisa antes que briguem pelos LEDs.</p>
+        </div>
+        <div class="card">
+          <h3>Sem pedir administrador</h3>
+          <p>O NetoRGB nunca pede permissão de administrador para abrir. Periféricos USB e placas-mãe USB funcionam direto.</p>
+        </div>
+        <div class="card">
+          <h3>Sincronizado ou por dispositivo</h3>
+          <p>Aplique a mesma cor em todo o PC de uma vez ou ajuste cada aparelho separadamente na barra lateral.</p>
+        </div>
+        <div class="card">
+          <h3>Privacidade e controle na bandeja</h3>
+          <p>Apague ou restaure os LEDs pelo ícone perto do relógio. Os relatórios de feedback ocultam automaticamente nome de usuário, nome do PC, caminhos e IP.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="efeitos">
+      <h2>15 efeitos de iluminação</h2>
+      <p style="color:var(--muted); margin-top:0;">Controle cor, brilho e velocidade em tempo real com os 15 efeitos integrados:</p>
+      <div class="effects-list">
+        <span class="pill">Cor fixa</span>
+        <span class="pill">Respiração</span>
+        <span class="pill">Noite estrelada</span>
+        <span class="pill">Apagado</span>
+        <span class="pill">Ciclo suave</span>
+        <span class="pill">Onda arco-íris</span>
+        <span class="pill">Aurora</span>
+        <span class="pill">Cometa</span>
+        <span class="pill">Visor</span>
+        <span class="pill">Tempestade</span>
+        <span class="pill">Chuva</span>
+        <span class="pill">Brasa</span>
+        <span class="pill">Batimento</span>
+        <span class="pill">Gradiente fixo</span>
+        <span class="pill">Modo Cinema</span>
+      </div>
+    </section>
+
+    <section id="download">
+      <h2>Download (v9.2.1)</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Instalador (recomendado)</h3>
+          <p><strong>Arquivo:</strong> <code>NetoRGB-Setup-9.2.1-x64.exe</code></p>
+          <p style="margin-top:8px;">Cria atalhos no Windows e permite ativar o controle da <strong>memória RAM RGB</strong> direto na instalação (instala o driver PawnIO e cria a tarefa do Windows automaticamente).</p>
+        </div>
+        <div class="card">
+          <h3>Versão Portátil (.zip)</h3>
+          <p><strong>Arquivo:</strong> <code>NetoRGB-9.2.1-Portatil-x64.zip</code></p>
+          <p style="margin-top:8px;">Desbloqueie o ZIP em Propriedades, extraia para uma pasta comum e abra <code>NetoRGB9.exe</code>. Não ativa a memória RAM RGB sozinha.</p>
+        </div>
+      </div>
+      <div class="notice">
+        <strong>Sobre o aviso do Windows (SmartScreen):</strong> como o NetoRGB é independente e não tem certificado digital pago, o Windows pode exibir "O Windows protegeu o computador". Clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>.
+      </div>
+    </section>
+
+    <section id="historia">
+      <h2>Por que eu criei o NetoRGB</h2>
+      <div class="card">
+        <p style="color:var(--text);">
+          Oi, eu sou o Neto. Não sou uma empresa nem programador: sou um amador entusiasta de IA e tecnologia. Cansei de ter vários aplicativos só para configurar os LEDs do meu PC e resolvi criar o meu. A ideia, as decisões e os testes no meu PC são meus; o código foi escrito com ajuda de IAs. O NetoRGB nasceu disso: um programa só, simples e em português. Se algo não funcionar, <a href="https://github.com/NetoAppsBR/NetoRGB/issues">me conte</a> que eu tento melhorar.
+        </p>
+      </div>
+    </section>
+
+    <section id="duvidas">
+      <h2>Dúvidas comuns</h2>
+      <details>
+        <summary>Como funciona o controle da memória RAM RGB?</summary>
+        <p>O NetoRGB nunca pede para você executar o programa como administrador. A memória RAM RGB é ativada pelo instalador marcando a opção "Ativar controle da memória RAM RGB" (que instala o driver PawnIO e cria uma tarefa do Windows), ou depois pelo próprio aplicativo. A versão portátil (.zip) não ativa a RAM sozinha.</p>
+      </details>
+      <details>
+        <summary>Preciso instalar ou configurar o OpenRGB separado?</summary>
+        <p>Não. O NetoRGB já inclui o OpenRGB 1.1 portátil oficial e inicia tudo automaticamente em segundo plano na primeira abertura.</p>
+      </details>
+      <details>
+        <summary>O NetoRGB acessa a internet?</summary>
+        <p>O programa não se conecta à internet para funcionar. A única exceção é quando você ativa a memória RAM RGB: aí o driver PawnIO é baixado do endereço oficial dele no GitHub, com verificação SHA-256.</p>
+      </details>
+      <details>
+        <summary>Por que não usar só o OpenRGB?</summary>
+        <p>O OpenRGB é ótimo e é ele que conversa com a maior parte do hardware por baixo do NetoRGB. A diferença é o jeito de usar: o NetoRGB inicia o OpenRGB sozinho, tem uma tela mais simples em português, 15 efeitos prontos, perfis, atalho na bandeja e aviso de conflitos. Se você gosta de ajustar tudo em detalhe, o OpenRGB sozinho pode ser melhor; se quer abrir e usar, o NetoRGB foi feito para isso.</p>
+      </details>
+      <details>
+        <summary>Por que o Windows mostra um aviso ao abrir?</summary>
+        <p>O NetoRGB ainda não tem assinatura digital paga. Baixe só pela página oficial de Releases no GitHub e, se quiser, confira o código SHA-256 publicado em cada versão.</p>
+      </details>
+      <details>
+        <summary>Meus LEDs estão piscando ou voltando para outra cor</summary>
+        <p>Feche outros programas de RGB (iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, NGENUITY, etc.). O NetoRGB já avisa ao abrir se encontrar algum deles rodando.</p>
+      </details>
+      <details>
+        <summary>Como desinstalar completamente?</summary>
+        <p>Desinstale normalmente em "Aplicativos instalados" no Windows (ou apague a pasta, na versão portátil). Para remover também configurações e perfis salvos, apague a pasta <code>%APPDATA%\NetoRGB9</code>.</p>
+      </details>
+    </section>
+
+    <section id="apoie">
+      <h2>Apoie o projeto</h2>
+      <p style="color:var(--muted); margin-top:0;">
+        O NetoRGB é grátis para uso pessoal e independente. Se ele te ajudou, deixe uma estrela no GitHub ou apoie via Pix:
+      </p>
+      <div class="pix-box">
+        <div>
+          <div style="font-size:0.85rem; color:var(--muted);">Chave Pix aleatória</div>
+          <code id="pix-key">969c9844-a6cc-426d-a8fd-e718f8aabb32</code>
+        </div>
+        <button class="btn btn-secondary" type="button" onclick="navigator.clipboard.writeText(document.getElementById('pix-key').textContent); this.textContent='Copiado!';">Copiar chave Pix</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>NetoRGB · Licença: <a href="https://github.com/NetoAppsBR/NetoRGB/blob/main/LICENSE">LICENSE</a></p>
+      <p>Projeto independente, não afiliado ao OpenRGB. Inclui o OpenRGB 1.1 portátil oficial sem modificações (licença GPL-2.0), com código-fonte disponível na aba Releases.</p>
+    </div>
+  </footer>
+</body>
+</html>
