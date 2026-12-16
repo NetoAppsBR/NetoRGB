@@ -6,7 +6,7 @@
 
 🇺🇸 **English** | 🇧🇷 [Português](README.md)
 
-[![Version](https://img.shields.io/badge/version-9.2.1-7c3aed?style=for-the-badge)](../../releases/latest)
+[![Version](https://img.shields.io/github/v/release/NetoAppsBR/NetoRGB?style=for-the-badge&label=version&color=7c3aed)](../../releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/NetoAppsBR/NetoRGB/total?style=for-the-badge&label=downloads&color=16a34a&v=2)](../../releases)
 
@@ -24,6 +24,8 @@
 - **Ready out of the box:** defaults to **Unified (OpenRGB + Native)** mode with bundled **OpenRGB 1.1** starting automatically in the background — your devices appear in a few seconds with no extra setup.
 - **15 lighting effects:** Solid color, Breathing, Starry night, Off, Smooth cycle, Rainbow wave, Aurora, Comet, Visor, Storm, Rain, Ember, Heartbeat, Fixed gradient, and Cinema mode.
 - **Profiles:** save your favorite lighting setups and enable **"Restore last profile on startup"**.
+- **Alexa voice control (optional):** integration via **Sinric Pro** (disabled by default) to turn LEDs on/off and change colors or brightness by voice. Your credentials stay encrypted locally on your PC using Windows DPAPI.
+- **Built-in updater (optional):** check for updates in **Settings** (manually or once a day, with your consent). Every update is verified with an **RSA-3072** digital signature and **SHA-256** checksum, and nothing is ever downloaded or installed without your confirmation.
 - **Synced or per-device:** apply the same look across all devices at once or customize each device individually in the sidebar.
 - **Automatic conflict detection:** alerts you on startup if other RGB apps are running (iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, NGENUITY, etc.).
 - **English & Portuguese:** automatically follows your Windows language, with manual language switching in **Settings**.
@@ -45,22 +47,31 @@ Download the latest version from **[Releases](../../releases/latest)**:
 
 | Edition | File | Best for |
 | :--- | :--- | :--- |
-| **Installer (Windows 64-bit)** | `NetoRGB-Setup-9.2.1-x64.exe` | Standard installation with shortcuts and optional RGB RAM support |
-| **Portable (ZIP)** | `NetoRGB-9.2.1-Portatil-x64.zip` | Extract and run directly without installing |
+| **Installer (Windows 64-bit)** | `NetoRGB-Setup-10.0.0-x64.exe` | Standard installation with shortcuts and optional RGB RAM support |
+| **Portable (ZIP)** | `NetoRGB-10.0.0-Portatil-x64.zip` | Extract and run directly without installing |
 
-> **Windows SmartScreen notice:** because this is an independent free app without a paid code-signing certificate, Windows may show *"Windows protected your PC"*. Click **More info** → **Run anyway**.
+### Verifying file integrity (SHA-256)
+Every Release includes `SHA256SUMS.txt`. To verify your download in PowerShell:
+
+```powershell
+Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256
+```
+
+Compare the output hash with the value listed in `SHA256SUMS.txt`.
+
+> **Windows SmartScreen & Smart App Control notice:** because NetoRGB is a free independent app without a paid code-signing certificate, Windows may show *"Windows protected your PC"* (click **More info** → **Run anyway**). On Windows 11 PCs with **Smart App Control** set to Enforcement mode, Windows may block unsigned executables completely.
 
 ---
 
 ## 🚀 How to use
 
 ### Option 1: Installer (`.exe`)
-1. Download `NetoRGB-Setup-9.2.1-x64.exe` from **[Releases](../../releases/latest)**.
+1. Download `NetoRGB-Setup-10.0.0-x64.exe` from **[Releases](../../releases/latest)**.
 2. Run the installer and follow the on-screen steps.
 3. Open **NetoRGB** from the Start Menu or Desktop shortcut and wait a few seconds — bundled OpenRGB starts automatically and detects your devices.
 
 ### Option 2: Portable (`.zip`)
-1. Download `NetoRGB-9.2.1-Portatil-x64.zip` from **[Releases](../../releases/latest)**.
+1. Download `NetoRGB-10.0.0-Portatil-x64.zip` from **[Releases](../../releases/latest)**.
 2. **Before extracting:** right-click the `.zip` file → **Properties** → check **Unblock** → **OK** *(prevents Windows from blocking bundled files)*.
 3. Right-click the `.zip` and choose **Extract All…** to a regular folder (e.g. `Documents` or `Desktop`).
    > ⚠️ Do not run the app from inside the ZIP without extracting first.
@@ -71,21 +82,31 @@ Download the latest version from **[Releases](../../releases/latest)**:
 ## ❓ FAQ
 
 <details>
-<summary><b>My USB peripherals showed up, but my RGB RAM did not</b></summary>
+<summary><b>Does NetoRGB connect to the internet?</b></summary>
+
+RGB lighting control works 100% offline. NetoRGB only accesses the internet in three optional cases:
+1. **Built-in updater (optional):** on first launch, the app asks once if you want daily automatic checks (can be toggled anytime in **Settings**). It only queries `netoappsbr.github.io/NetoRGB`, verifies an RSA-3072 signature, and only downloads from GitHub after your confirmation.
+2. **Alexa voice control (optional, off by default):** if you enable Alexa in **Settings**, the app connects to **Sinric Pro** (subject to Sinric Pro's terms). Your credentials stay encrypted locally on your PC via Windows DPAPI.
+3. **RGB RAM activation (optional):** if you choose to enable RGB RAM support, the installer downloads the official **PawnIO** driver with SHA-256 verification.
+
+</details>
+
+<details>
+<summary><b>My USB peripherals showed up, but my RGB RAM did not (What is PawnIO?)</b></summary>
 
 NetoRGB never asks you to run the app as Administrator — USB peripherals and USB ARGB motherboards work right away.
 
-To control **RGB RAM** (which uses Windows' internal `SMBus/I2C` bus):
-- **Via the installer:** check **"Enable RGB RAM memory control"** during installation. The installer downloads and installs the **PawnIO** driver (with SHA-256 verification) and creates a Windows scheduled task automatically.
-- **After installation:** you can also enable RGB RAM support later directly from inside the app.
-- **Portable version (`.zip`):** does not enable RGB RAM on its own. If you have RGB RAM, use the `.exe` installer.
+Controlling **RGB RAM** requires access to the motherboard's internal `SMBus/I2C` bus. **PawnIO** is an open-source, signed kernel driver used by OpenRGB to safely communicate with RGB RAM modules. **It is 100% optional**:
+- **Via the installer:** check **"Enable RGB RAM memory control"** during installation. The installer downloads official PawnIO (verifying SHA-256) and creates a Windows scheduled task automatically.
+- **After installation:** you can also enable or pause RGB RAM support anytime from inside the app.
+- **Portable version (`.zip`):** does not install drivers or enable RGB RAM on its own. If you use RGB RAM, prefer the `.exe` installer.
 
 </details>
 
 <details>
 <summary><b>Why not just use OpenRGB?</b></summary>
 
-OpenRGB is great, and it does most of the hardware talking under NetoRGB. The difference is how you use it: NetoRGB bundles OpenRGB 1.1 and starts it on its own in the background, with a simpler screen, 15 ready-made effects, profiles, a tray shortcut to turn the LEDs off or restore them, and a warning when another RGB app is running. It also controls a few devices OpenRGB does not, through its own drivers.
+OpenRGB is great, and it does most of the hardware talking under NetoRGB. The difference is how you use it: NetoRGB bundles OpenRGB 1.1 and starts it on its own in the background, with a simpler screen, 15 ready-made effects, profiles, optional Alexa voice control, a tray shortcut to turn LEDs off or restore them, and a warning when another RGB app is running.
 
 If you like to fine-tune everything, OpenRGB alone may suit you better. If you just want to open it and go, that is what NetoRGB is for.
 
@@ -99,11 +120,12 @@ Other RGB control software (such as **iCUE**, **Armoury Crate**, **SignalRGB**, 
 </details>
 
 <details>
-<summary><b>How do I report a bug or send feedback?</b></summary>
+<summary><b>How do I report a bug or security issue?</b></summary>
 
 1. Right-click the **NetoRGB** icon in the Windows system tray (near the clock).
 2. Click **Test report & feedback…**
 3. Save the report and attach it in a new issue on the **[Issues](../../issues)** tab.
+4. For security vulnerabilities, please see [`SECURITY.md`](SECURITY.md).
 
 </details>
 
@@ -129,10 +151,10 @@ If you're in Brazil and want to support via **Pix**, click the copy icon on the 
 
 ---
 
-## 📄 License, Credits & OpenRGB
+## 📄 License, Disclaimer & Credits
 
+- **Disclaimer:** NetoRGB interacts with PC hardware and is provided **"as is", without warranty of any kind, at your own risk**.
+- **Non-affiliation:** NetoRGB is an independent project and is **not affiliated with, sponsored by, or endorsed by** HyperX, XPG, Galax, Delux, Amazon/Alexa, Sinric Pro, PawnIO, or OpenRGB.
 - **NetoRGB License:** see [`LICENSE`](LICENSE).
-- **NetoRGB** is an independent project and is not affiliated with or endorsed by OpenRGB.
-- This package bundles unmodified official portable **OpenRGB 1.1** in the `openrgb\` subfolder, launched as a separate process and accessed solely over local TCP (`127.0.0.1:6742`).
-- **OpenRGB License:** GPL-2.0 (see `openrgb\LICENSE` and `openrgb\LEIA-ME-OPENRGB.txt` inside the package).
-- **OpenRGB 1.1 Source Code:** available for direct download in our **[Releases](../../releases/latest)** section alongside the app files, as well as in the [official OpenRGB repository](https://gitlab.com/CalcProgrammer1/OpenRGB).
+- **OpenRGB 1.1:** this package bundles unmodified official portable **OpenRGB 1.1** in the `openrgb\` subfolder, launched as a separate process and accessed solely over local TCP (`127.0.0.1:6742`). Licensed under **GPL-2.0** (see `openrgb\LICENSE` and `openrgb\LEIA-ME-OPENRGB.txt` inside the package).
+- **OpenRGB 1.1 Source Code:** available for direct download in our **[Releases](../../releases/latest)** assets alongside the app files, as well as in the [official OpenRGB repository](https://gitlab.com/CalcProgrammer1/OpenRGB).

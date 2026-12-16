@@ -6,7 +6,7 @@
 
 🇧🇷 **Português** | 🇺🇸 [English](README.en.md)
 
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-9.2.1-7c3aed?style=for-the-badge)](../../releases/latest)
+[![Versão](https://img.shields.io/github/v/release/NetoAppsBR/NetoRGB?style=for-the-badge&label=vers%C3%A3o&color=7c3aed)](../../releases/latest)
 [![Plataforma](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/NetoAppsBR/NetoRGB/total?style=for-the-badge&label=downloads&color=16a34a&v=2)](../../releases)
 
@@ -24,6 +24,8 @@
 - **Pronto para usar ao abrir:** já vem no modo **Unificado (OpenRGB + Nativo)** como padrão, com o **OpenRGB 1.1** portátil embutido iniciando automaticamente em segundo plano — seus dispositivos aparecem em poucos segundos, sem precisar ativar nada nas Configurações.
 - **15 efeitos de iluminação:** Cor fixa, Respiração, Noite estrelada, Apagado, Ciclo suave, Onda arco-íris, Aurora, Cometa, Visor, Tempestade, Chuva, Brasa, Batimento, Gradiente fixo e Modo Cinema.
 - **Perfis personalizáveis:** salve suas combinações favoritas e ative **"Restaurar último perfil ao abrir"** para voltar tudo automático ao iniciar.
+- **Controle por voz com Alexa (opcional):** integração via **Sinric Pro** (desligada por padrão) para ligar, desligar, mudar cor e brilho dos LEDs por voz. Suas chaves ficam criptografadas apenas no seu PC usando Windows DPAPI.
+- **Atualizador integrado (opcional):** verifique atualizações em **Configurações** (manualmente ou 1x por dia, com sua permissão). Cada atualização é validada com assinatura digital **RSA-3072** e hash **SHA-256**, e nada é baixado ou instalado sem sua confirmação.
 - **Sincronizado ou individual:** aplique o mesmo visual em tudo de uma vez ou configure cada dispositivo separado na barra lateral.
 - **Aviso automático de conflitos:** ao abrir, o NetoRGB detecta e avisa se houver outros softwares RGB rodando (iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, NGENUITY, entre outros).
 - **Português e Inglês:** detecta automaticamente o idioma do Windows, com opção para trocar manualmente em **Configurações**.
@@ -45,22 +47,31 @@ Baixe a versão mais recente na aba **[Releases](../../releases/latest)**:
 
 | Versão | Arquivo | Recomendado para |
 | :--- | :--- | :--- |
-| **Instalador (Windows 64-bit)** | `NetoRGB-Setup-9.2.1-x64.exe` | Quem quer instalar normalmente com atalho pronto e suporte opcional à memória RAM RGB |
-| **Portátil (ZIP)** | `NetoRGB-9.2.1-Portatil-x64.zip` | Quem prefere só extrair e abrir, sem instalar nada |
+| **Instalador (Windows 64-bit)** | `NetoRGB-Setup-10.0.0-x64.exe` | Quem quer instalar normalmente com atalho pronto e suporte opcional à memória RAM RGB |
+| **Portátil (ZIP)** | `NetoRGB-10.0.0-Portatil-x64.zip` | Quem prefere só extrair e abrir, sem instalar nada |
 
-> **Aviso do Windows (SmartScreen):** como o programa ainda é independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"*. Basta clicar em **Mais informações** → **Executar assim mesmo**.
+### Conferindo a integridade (SHA-256)
+Todo Release inclui o arquivo `SHA256SUMS.txt`. Para conferir o hash do arquivo baixado no PowerShell:
+
+```powershell
+Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256
+```
+
+Compare o código exibido com o valor listado em `SHA256SUMS.txt`.
+
+> **Aviso do Windows (SmartScreen e Smart App Control):** como o programa é grátis, independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"* (clique em **Mais informações** → **Executar assim mesmo**). Em PCs com o **Smart App Control** do Windows 11 ligado no modo de imposição, o Windows pode bloquear executáveis sem assinatura paga por completo — nesse caso o bloqueio é uma regra do próprio Windows.
 
 ---
 
 ## 🚀 Como usar
 
 ### Opção 1: Instalador (`.exe`)
-1. Baixe `NetoRGB-Setup-9.2.1-x64.exe` na aba **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB-Setup-10.0.0-x64.exe` na aba **[Releases](../../releases/latest)**.
 2. Execute o instalador e siga os passos na tela.
 3. Abra o **NetoRGB** pelo atalho criado e aguarde alguns segundos — o OpenRGB incluído inicia sozinho e detecta seus dispositivos automaticamente.
 
 ### Opção 2: Versão Portátil (`.zip`)
-1. Baixe `NetoRGB-9.2.1-Portatil-x64.zip` na aba **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB-10.0.0-Portatil-x64.zip` na aba **[Releases](../../releases/latest)**.
 2. **Antes de extrair:** clique com o botão direito no arquivo `.zip` → **Propriedades** → marque **Desbloquear** → **OK** *(evita que o Windows bloqueie os arquivos do programa)*.
 3. Clique com o botão direito no `.zip` e escolha **Extrair tudo…** para uma pasta comum (ex.: `Documentos` ou `Área de Trabalho`).
    > ⚠️ Não abra o programa de dentro do ZIP sem extrair antes.
@@ -71,21 +82,31 @@ Baixe a versão mais recente na aba **[Releases](../../releases/latest)**:
 ## ❓ Dúvidas comuns
 
 <details>
-<summary><b>Meus periféricos USB apareceram, mas minha memória RAM RGB não</b></summary>
+<summary><b>O NetoRGB acessa a internet?</b></summary>
+
+O controle dos seus LEDs funciona 100% offline. O NetoRGB só acessa a internet nestes três casos opcionais:
+1. **Atualizador integrado (opcional):** na primeira abertura, o programa pergunta se você quer verificar atualizações 1x por dia (pode desligar quando quiser em **Configurações**). Quando ativado ou clicado manualmente, consulta apenas `netoappsbr.github.io/NetoRGB`, valida a assinatura RSA-3072 e só baixa do GitHub após sua confirmação.
+2. **Controle por voz com Alexa (opcional, desligado por padrão):** se você ativar a Alexa em **Configurações**, o programa conecta ao serviço externo **Sinric Pro** (sujeito aos termos do Sinric Pro). Suas chaves ficam salvas criptografadas apenas no seu PC (Windows DPAPI).
+3. **Ativação da memória RAM RGB (opcional):** se você escolher ativar o suporte à RAM RGB, o instalador baixa o driver **PawnIO** diretamente do repositório oficial com verificação SHA-256.
+
+</details>
+
+<details>
+<summary><b>Meus periféricos USB apareceram, mas minha memória RAM RGB não (O que é o PawnIO?)</b></summary>
 
 O NetoRGB nunca pede para você executar o programa como administrador — periféricos USB e placas-mãe com controlador ARGB via USB funcionam direto.
 
-Para controlar **memória RAM RGB** (que usa o barramento interno `SMBus/I2C` do Windows):
-- **Pelo instalador:** marque a opção **"Ativar controle da memória RAM RGB"** durante a instalação. O instalador baixa e instala o driver **PawnIO** (com verificação SHA-256) e cria automaticamente uma tarefa do Windows para a RAM.
-- **Depois de instalar:** você também pode ativar o suporte à memória RAM RGB a qualquer momento direto pelo próprio aplicativo.
-- **Versão portátil (`.zip`):** a versão portátil não ativa a memória RAM sozinha. Se você usa RAM RGB, prefira o instalador `.exe`.
+Para controlar **memória RAM RGB**, o Windows exige acesso ao barramento interno `SMBus/I2C` da placa-mãe. Para isso existe o **PawnIO**, um driver de kernel assinado e de código aberto usado pelo OpenRGB para ler/escrever os LEDs da memória RAM com segurança. **Ele é 100% opcional**:
+- **Pelo instalador:** marque a opção **"Ativar controle da memória RAM RGB"** durante a instalação. O instalador baixa o PawnIO oficial (conferindo o SHA-256) e cria automaticamente uma tarefa do Windows para a RAM.
+- **Depois de instalar:** você também pode ativar ou pausar o suporte à memória RAM RGB a qualquer momento direto pelo aplicativo.
+- **Versão portátil (`.zip`):** a versão portátil não instala drivers nem ativa a memória RAM sozinha. Se você usa RAM RGB, prefira o instalador `.exe`.
 
 </details>
 
 <details>
 <summary><b>Por que não usar só o OpenRGB?</b></summary>
 
-O OpenRGB é ótimo e é ele que conversa com a maior parte do hardware por baixo do NetoRGB. A diferença é o jeito de usar: o NetoRGB já traz o OpenRGB 1.1 e inicia ele sozinho em segundo plano, tem uma tela mais simples em português, 15 efeitos prontos, perfis, atalho na bandeja para apagar ou restaurar os LEDs e aviso quando outro programa de RGB está rodando. Também controla alguns aparelhos que o OpenRGB não controla, por drivers próprios.
+O OpenRGB é ótimo e é ele que conversa com a maior parte do hardware por baixo do NetoRGB. A diferença é o jeito de usar: o NetoRGB já traz o OpenRGB 1.1 e inicia ele sozinho em segundo plano, tem uma tela mais simples em português, 15 efeitos prontos, perfis, controle por voz via Alexa, atalho na bandeja para apagar ou restaurar os LEDs e aviso quando outro programa de RGB está rodando.
 
 Se você gosta de ajustar tudo em detalhe, o OpenRGB sozinho pode ser melhor para você. Se quer abrir e usar, o NetoRGB foi feito para isso.
 
@@ -104,6 +125,7 @@ Outros programas de controle RGB (como **iCUE**, **Armoury Crate**, **SignalRGB*
 1. Clique com o botão direito no ícone do **NetoRGB** na bandeja do Windows (perto do relógio).
 2. Escolha **Relatório de teste e feedback…**
 3. Escreva o que funcionou ou o problema encontrado, salve o relatório e envie abrindo uma nova discussão na aba **[Issues](../../issues)** aqui no GitHub.
+4. Para problemas de segurança, consulte [`SECURITY.md`](SECURITY.md).
 
 </details>
 
@@ -133,10 +155,10 @@ O **NetoRGB** é grátis para uso pessoal e feito de forma independente. Se o pr
 
 ---
 
-## 📄 Licença, Créditos e OpenRGB
+## 📄 Licença, Aviso de Responsabilidade e Créditos
 
+- **Aviso de responsabilidade:** o NetoRGB interage com hardware e é fornecido **"no estado em que se encontra", sem garantia de qualquer tipo, por sua conta e risco**.
+- **Não afiliação:** o NetoRGB é um projeto independente e **não é afiliado, patrocinado ou oficial** de HyperX, XPG, Galax, Delux, Amazon/Alexa, Sinric Pro, PawnIO ou OpenRGB.
 - **Licença do NetoRGB:** consulte o arquivo [`LICENSE`](LICENSE).
-- O **NetoRGB** é um projeto independente e não é afiliado nem oficial do OpenRGB.
-- Este pacote inclui o **OpenRGB 1.1** portátil oficial, sem modificações, na subpasta `openrgb\`, executado como processo separado e acessado pelo NetoRGB apenas via comunicação local (`127.0.0.1:6742`).
-- **Licença do OpenRGB:** GPL-2.0 (consulte `openrgb\LICENSE` e `openrgb\LEIA-ME-OPENRGB.txt` dentro do pacote).
-- **Código-fonte do OpenRGB 1.1:** disponível para download direto na nossa aba **[Releases](../../releases/latest)** junto com os arquivos do programa, além do [repositório oficial do OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB).
+- **OpenRGB 1.1:** este pacote inclui o **OpenRGB 1.1** portátil oficial, sem modificações, na subpasta `openrgb\`, executado como processo separado e acessado pelo NetoRGB apenas via comunicação local (`127.0.0.1:6742`). Licença **GPL-2.0** (consulte `openrgb\LICENSE` e `openrgb\LEIA-ME-OPENRGB.txt` dentro do pacote).
+- **Código-fonte do OpenRGB 1.1:** disponível para download direto nos anexos da nossa aba **[Releases](../../releases/latest)** junto com os arquivos do programa, além do [repositório oficial do OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB).
