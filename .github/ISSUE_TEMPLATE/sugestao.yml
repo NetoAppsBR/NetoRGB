@@ -1,0 +1,20 @@
+name: Sugestão
+description: Ideia de recurso, efeito ou melhoria para o NetoRGB.
+title: "[Sugestão] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a sua ideia?
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por que ela ajudaria?
+      description: Que problema ela resolve ou o que ficaria mais fácil?
+  - type: textarea
+    id: aparelhos
+    attributes:
+      label: Aparelhos RGB relacionados (se houver)

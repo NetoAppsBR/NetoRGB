@@ -1,0 +1,59 @@
+name: Relatar problema
+description: Algo não funcionou no NetoRGB? Conte aqui.
+title: "[Problema] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o NetoRGB! Quanto mais detalhes, mais fácil de resolver.
+        **Não cole aqui** AppKey, AppSecret, DeviceId da Alexa nem nenhuma outra senha ou chave.
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do NetoRGB
+      placeholder: "ex.: 10.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Como você instalou?
+      options:
+        - Instalador (.exe)
+        - Versão portátil (.zip)
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows
+      placeholder: "ex.: Windows 11 24H2"
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema e o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abri o NetoRGB
+        2. Escolhi o efeito ...
+        3. ...
+  - type: textarea
+    id: aparelhos
+    attributes:
+      label: Aparelhos RGB envolvidos
+      placeholder: "ex.: teclado HyperX Alloy Origins, placa-mãe ASUS B550, memória XPG..."
+  - type: textarea
+    id: relatorio
+    attributes:
+      label: Relatório do NetoRGB
+      description: |
+        Gere em **Configurações → Gerar relatório de diagnóstico…** ou pelo ícone na bandeja → **Relatório de teste e feedback…**.
+        O relatório já oculta nome de usuário, nome do PC, caminhos e IP. Cole o conteúdo aqui ou arraste o arquivo.
+      render: text
