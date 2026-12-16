@@ -8,7 +8,7 @@
 
 [![Version](https://img.shields.io/github/v/release/NetoAppsBR/NetoRGB?style=for-the-badge&label=version&color=7c3aed)](../../releases/latest)
 [![Platform](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/NetoAppsBR/NetoRGB/total?style=for-the-badge&label=downloads&color=16a34a&v=2)](../../releases)
+[![License](https://img.shields.io/badge/license-free_for_personal_use-16a34a?style=for-the-badge)](LICENSE)
 
 [Download](#-download) • [Features](#-features) • [Why I made it](#-why-i-made-netorgb) • [How to use](#-how-to-use) • [FAQ](#-faq) • [Website](https://netoappsbr.github.io/NetoRGB/)
 
@@ -57,7 +57,12 @@ Every Release includes `SHA256SUMS.txt`. To verify your download in PowerShell:
 Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256
 ```
 
-Compare the output hash with the value listed in `SHA256SUMS.txt`.
+Compare the output hash with the value listed in `SHA256SUMS.txt`. The v10.0.0 hashes are:
+
+| File | SHA-256 |
+| :--- | :--- |
+| `NetoRGB-Setup-10.0.0-x64.exe` | `5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705` |
+| `NetoRGB-10.0.0-Portatil-x64.zip` | `c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e` |
 
 > **Windows SmartScreen & Smart App Control notice:** because NetoRGB is a free independent app without a paid code-signing certificate, Windows may show *"Windows protected your PC"* (click **More info** → **Run anyway**). On Windows 11 PCs with **Smart App Control** set to Enforcement mode, Windows may block unsigned executables completely.
 
@@ -104,6 +109,21 @@ Controlling **RGB RAM** requires access to the motherboard's internal `SMBus/I2C
 </details>
 
 <details>
+<summary><b>How do I set up Alexa voice control?</b></summary>
+
+It is optional and free. NetoRGB uses the **Sinric Pro** service as a bridge between Alexa and your PC:
+
+1. Create a free account at [sinric.pro](https://sinric.pro).
+2. In the Sinric Pro dashboard, under **Devices**, add a **Smart Light Bulb** device named **Neto RGB**. Copy its **DeviceId**.
+3. Under **Credentials**, copy your **AppKey** and **AppSecret**.
+4. In NetoRGB, open **Settings**, check **"Enable voice control (Alexa)"**, click **"Configure Alexa…"**, paste the three keys, click **Test connection** and then **Save**.
+5. In the Alexa app, enable the **Sinric Pro** skill, sign in with the same account and discover devices. Done: *"Alexa, turn on Neto RGB"*, *"Alexa, set Neto RGB to blue"*, *"Alexa, set Neto RGB to 50 percent"*.
+
+Your keys are encrypted by Windows (DPAPI) on your PC only and are never shown again. **Never share your AppKey, AppSecret or DeviceId**, not even in GitHub Issues.
+
+</details>
+
+<details>
 <summary><b>Why not just use OpenRGB?</b></summary>
 
 OpenRGB is great, and it does most of the hardware talking under NetoRGB. The difference is how you use it: NetoRGB bundles OpenRGB 1.1 and starts it on its own in the background, with a simpler screen, 15 ready-made effects, profiles, optional Alexa voice control, a tray shortcut to turn LEDs off or restore them, and a warning when another RGB app is running.
@@ -124,7 +144,7 @@ Other RGB control software (such as **iCUE**, **Armoury Crate**, **SignalRGB**, 
 
 1. Right-click the **NetoRGB** icon in the Windows system tray (near the clock).
 2. Click **Test report & feedback…**
-3. Save the report and attach it in a new issue on the **[Issues](../../issues)** tab.
+3. Save the report and attach it using **[Report a problem or suggestion](../../issues/new/choose)**. The form shows where to paste the report.
 4. For security vulnerabilities, please see [`SECURITY.md`](SECURITY.md).
 
 </details>

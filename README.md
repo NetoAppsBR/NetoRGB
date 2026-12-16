@@ -8,7 +8,7 @@
 
 [![Versão](https://img.shields.io/github/v/release/NetoAppsBR/NetoRGB?style=for-the-badge&label=vers%C3%A3o&color=7c3aed)](../../releases/latest)
 [![Plataforma](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/NetoAppsBR/NetoRGB/total?style=for-the-badge&label=downloads&color=16a34a&v=2)](../../releases)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-gr%C3%A1tis_para_uso_pessoal-16a34a?style=for-the-badge)](LICENSE)
 
 [Baixar agora](#-download) • [Recursos](#-recursos) • [Por que eu criei](#-por-que-eu-criei-o-netorgb) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Site](https://netoappsbr.github.io/NetoRGB/)
 
@@ -57,7 +57,12 @@ Todo Release inclui o arquivo `SHA256SUMS.txt`. Para conferir o hash do arquivo 
 Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256
 ```
 
-Compare o código exibido com o valor listado em `SHA256SUMS.txt`.
+Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos da v10.0.0 são:
+
+| Arquivo | SHA-256 |
+| :--- | :--- |
+| `NetoRGB-Setup-10.0.0-x64.exe` | `5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705` |
+| `NetoRGB-10.0.0-Portatil-x64.zip` | `c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e` |
 
 > **Aviso do Windows (SmartScreen e Smart App Control):** como o programa é grátis, independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"* (clique em **Mais informações** → **Executar assim mesmo**). Em PCs com o **Smart App Control** do Windows 11 ligado no modo de imposição, o Windows pode bloquear executáveis sem assinatura paga por completo — nesse caso o bloqueio é uma regra do próprio Windows.
 
@@ -104,6 +109,21 @@ Para controlar **memória RAM RGB**, o Windows exige acesso ao barramento intern
 </details>
 
 <details>
+<summary><b>Como configurar o controle por voz com a Alexa?</b></summary>
+
+É opcional e grátis. O NetoRGB usa o serviço **Sinric Pro** como ponte entre a Alexa e o seu PC:
+
+1. Crie uma conta grátis em [sinric.pro](https://sinric.pro).
+2. No painel do Sinric Pro, em **Devices**, adicione um dispositivo do tipo **Smart Light Bulb** (lâmpada inteligente) com o nome **Neto RGB**. Copie o **DeviceId** dele.
+3. Em **Credentials**, copie o **AppKey** e o **AppSecret**.
+4. No NetoRGB, abra **Configurações**, marque **"Ativar controle por voz (Alexa)"**, clique em **"Configurar Alexa…"**, cole as três chaves, clique em **Testar conexão** e depois em **Salvar**.
+5. No app da Alexa, ative a skill **Sinric Pro**, entre com a mesma conta e peça para descobrir dispositivos. Pronto: *"Alexa, ligar Neto RGB"*, *"Alexa, mudar Neto RGB para azul"*, *"Alexa, definir Neto RGB para 50 por cento"*.
+
+As chaves ficam criptografadas pelo Windows (DPAPI) só no seu PC e nunca são exibidas de novo. **Nunca compartilhe AppKey, AppSecret ou DeviceId**, nem em Issues aqui do GitHub.
+
+</details>
+
+<details>
 <summary><b>Por que não usar só o OpenRGB?</b></summary>
 
 O OpenRGB é ótimo e é ele que conversa com a maior parte do hardware por baixo do NetoRGB. A diferença é o jeito de usar: o NetoRGB já traz o OpenRGB 1.1 e inicia ele sozinho em segundo plano, tem uma tela mais simples em português, 15 efeitos prontos, perfis, controle por voz via Alexa, atalho na bandeja para apagar ou restaurar os LEDs e aviso quando outro programa de RGB está rodando.
@@ -124,7 +144,7 @@ Outros programas de controle RGB (como **iCUE**, **Armoury Crate**, **SignalRGB*
 
 1. Clique com o botão direito no ícone do **NetoRGB** na bandeja do Windows (perto do relógio).
 2. Escolha **Relatório de teste e feedback…**
-3. Escreva o que funcionou ou o problema encontrado, salve o relatório e envie abrindo uma nova discussão na aba **[Issues](../../issues)** aqui no GitHub.
+3. Escreva o que funcionou ou o problema encontrado, salve o relatório e envie em **[Relatar problema ou sugestão](../../issues/new/choose)** aqui no GitHub. O formulário já mostra onde colar o relatório.
 4. Para problemas de segurança, consulte [`SECURITY.md`](SECURITY.md).
 
 </details>
