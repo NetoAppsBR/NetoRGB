@@ -22,7 +22,7 @@
     "name": "NetoRGB",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "9.2.1",
+    "softwareVersion": "10.0.0",
     "inLanguage": ["pt-BR", "en"],
     "description": "Programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits), com 15 efeitos e OpenRGB 1.1 incluído.",
     "url": "https://netoappsbr.github.io/NetoRGB/",
@@ -233,7 +233,7 @@
 
   <main class="container">
     <section class="hero" style="border-top:none;">
-      <div class="badge">Versão 9.2.1 · Windows 10/11 (64-bit) · Grátis para uso pessoal</div>
+      <div class="badge">Versão 10.0.0 · Windows 10/11 (64-bit) · Grátis para uso pessoal</div>
       <h1>Controle os LEDs RGB do seu PC sem complicação</h1>
       <p class="subtitle">
         Um programa só, simples e em português, para os aparelhos RGB do seu PC compatíveis com o OpenRGB: teclado, mouse, headset, ventoinhas, placa-mãe e outros.
@@ -302,21 +302,22 @@
     </section>
 
     <section id="download">
-      <h2>Download (v9.2.1)</h2>
+      <h2>Download (v10.0.0)</h2>
       <div class="grid">
         <div class="card">
           <h3>Instalador (recomendado)</h3>
-          <p><strong>Arquivo:</strong> <code>NetoRGB-Setup-9.2.1-x64.exe</code></p>
+          <p><strong>Arquivo:</strong> <code>NetoRGB-Setup-10.0.0-x64.exe</code></p>
           <p style="margin-top:8px;">Cria atalhos no Windows e permite ativar o controle da <strong>memória RAM RGB</strong> direto na instalação (instala o driver PawnIO e cria a tarefa do Windows automaticamente).</p>
         </div>
         <div class="card">
           <h3>Versão Portátil (.zip)</h3>
-          <p><strong>Arquivo:</strong> <code>NetoRGB-9.2.1-Portatil-x64.zip</code></p>
+          <p><strong>Arquivo:</strong> <code>NetoRGB-10.0.0-Portatil-x64.zip</code></p>
           <p style="margin-top:8px;">Desbloqueie o ZIP em Propriedades, extraia para uma pasta comum e abra <code>NetoRGB9.exe</code>. Não ativa a memória RAM RGB sozinha.</p>
         </div>
       </div>
       <div class="notice">
-        <strong>Sobre o aviso do Windows (SmartScreen):</strong> como o NetoRGB é independente e não tem certificado digital pago, o Windows pode exibir "O Windows protegeu o computador". Clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>.
+        <strong>Sobre o aviso do Windows (SmartScreen e Smart App Control):</strong> como o NetoRGB é grátis, independente e não tem certificado digital pago, o Windows pode exibir "O Windows protegeu o computador" (clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>). Em PCs com <strong>Smart App Control</strong> ligado no modo de imposição (Windows 11), executáveis sem assinatura paga podem ser bloqueados pelo próprio Windows.<br><br>
+        <strong>Conferir integridade (SHA-256) no PowerShell:</strong> <code>Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256</code> e compare com o arquivo <code>SHA256SUMS.txt</code> do Release.
       </div>
     </section>
 
@@ -341,7 +342,7 @@
       </details>
       <details>
         <summary>O NetoRGB acessa a internet?</summary>
-        <p>O programa não se conecta à internet para funcionar. A única exceção é quando você ativa a memória RAM RGB: aí o driver PawnIO é baixado do endereço oficial dele no GitHub, com verificação SHA-256.</p>
+        <p>O controle dos LEDs funciona 100% offline. O NetoRGB só acessa a internet em três casos opcionais: (1) <strong>Atualizador integrado</strong>, que pergunta uma única vez se você quer checar atualizações 1x/dia (pode desligar em Configurações), valida assinatura RSA-3072 e só baixa do GitHub após sua confirmação; (2) <strong>Controle por voz com Alexa</strong> (desligado por padrão), via serviço externo <strong>Sinric Pro</strong> com chaves salvas criptografadas só no seu PC (Windows DPAPI); e (3) <strong>Memória RAM RGB</strong>, quando você opta por baixar o driver oficial <strong>PawnIO</strong> (driver de kernel opcional, verificado por SHA-256).</p>
       </details>
       <details>
         <summary>Por que não usar só o OpenRGB?</summary>
@@ -379,7 +380,7 @@
   <footer>
     <div class="container">
       <p>NetoRGB · Licença: <a href="https://github.com/NetoAppsBR/NetoRGB/blob/main/LICENSE">LICENSE</a></p>
-      <p>Projeto independente, não afiliado ao OpenRGB. Inclui o OpenRGB 1.1 portátil oficial sem modificações (licença GPL-2.0), com código-fonte disponível na aba Releases.</p>
+      <p>Fornecido "no estado em que se encontra", sem garantia e por sua conta e risco. Projeto independente, não afiliado a HyperX, XPG, Galax, Delux, Amazon/Alexa, Sinric Pro, PawnIO ou OpenRGB. Inclui o OpenRGB 1.1 portátil oficial sem modificações (licença GPL-2.0), com código-fonte disponível na aba Releases.</p>
     </div>
   </footer>
 </body>
