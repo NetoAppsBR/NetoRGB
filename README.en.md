@@ -10,12 +10,20 @@
 [![Platform](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
 [![License](https://img.shields.io/badge/license-free_for_personal_use-16a34a?style=for-the-badge)](LICENSE)
 
-[Download](#-download) • [Features](#-features) • [Why I made it](#-why-i-made-netorgb) • [How to use](#-how-to-use) • [FAQ](#-faq) • [Website](https://netoappsbr.github.io/NetoRGB/)
+[Download](#-download) • [What's new](#-whats-new-in-v1010) • [Features](#-features) • [Why I made it](#-why-i-made-netorgb) • [How to use](#-how-to-use) • [FAQ](#-faq) • [Website](https://netoappsbr.github.io/NetoRGB/)
 
 <br><br>
 <img src="preview.png?v=2" alt="NetoRGB Screenshot" width="850">
 
 </div>
+
+---
+
+## 🆕 What's new in v10.1.0
+
+- **Faster LED startup on boot:** when NetoRGB starts minimized with Windows, it applies your last saved profile much faster and runs a background guarantee check — without ever overwriting manual commands (from the UI, tray, profile switch, or Alexa).
+- **Quicker OpenRGB probing:** faster startup detection for the OpenRGB server (both bundled and RGB RAM server mode) with optimized device stabilization.
+- **Silent incremental re-check:** performs an automatic follow-up scan shortly after startup to pick up slower controllers, adding only newly discovered devices without flickering or disconnecting already working ones.
 
 ---
 
@@ -47,22 +55,22 @@ Download the latest version from **[Releases](../../releases/latest)**:
 
 | Edition | File | Best for |
 | :--- | :--- | :--- |
-| **Installer (Windows 64-bit)** | `NetoRGB-Setup-10.0.0-x64.exe` | Standard installation with shortcuts and optional RGB RAM support |
-| **Portable (ZIP)** | `NetoRGB-10.0.0-Portatil-x64.zip` | Extract and run directly without installing |
+| **Installer (Windows 64-bit)** | `NetoRGB-Setup-10.1.0-x64.exe` | Standard installation with shortcuts and optional RGB RAM support |
+| **Portable (ZIP)** | `NetoRGB-10.1.0-Portatil-x64.zip` | Extract and run directly without installing |
 
 ### Verifying file integrity (SHA-256)
 Every Release includes `SHA256SUMS.txt`. To verify your download in PowerShell:
 
 ```powershell
-Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256
+Get-FileHash .\NetoRGB-Setup-10.1.0-x64.exe -Algorithm SHA256
 ```
 
-Compare the output hash with the value listed in `SHA256SUMS.txt`. The v10.0.0 hashes are:
+Compare the output hash with the value listed in `SHA256SUMS.txt`. The v10.1.0 hashes are:
 
 | File | SHA-256 |
 | :--- | :--- |
-| `NetoRGB-Setup-10.0.0-x64.exe` | `5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705` |
-| `NetoRGB-10.0.0-Portatil-x64.zip` | `c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e` |
+| `NetoRGB-Setup-10.1.0-x64.exe` | `76eb233427cf7438251afa4c73b74dc722d37648af0068404c907db28d8b2905` |
+| `NetoRGB-10.1.0-Portatil-x64.zip` | `7f58d82390400acaff3a6a896f46b20a83324b7b93df1fb12cb3896cf4006ea4` |
 
 > **Windows SmartScreen & Smart App Control notice:** because NetoRGB is a free independent app without a paid code-signing certificate, Windows may show *"Windows protected your PC"* (click **More info** → **Run anyway**). On Windows 11 PCs with **Smart App Control** set to Enforcement mode, Windows may block unsigned executables completely.
 
@@ -71,12 +79,12 @@ Compare the output hash with the value listed in `SHA256SUMS.txt`. The v10.0.0 h
 ## 🚀 How to use
 
 ### Option 1: Installer (`.exe`)
-1. Download `NetoRGB-Setup-10.0.0-x64.exe` from **[Releases](../../releases/latest)**.
+1. Download `NetoRGB-Setup-10.1.0-x64.exe` from **[Releases](../../releases/latest)**.
 2. Run the installer and follow the on-screen steps.
 3. Open **NetoRGB** from the Start Menu or Desktop shortcut and wait a few seconds — bundled OpenRGB starts automatically and detects your devices.
 
 ### Option 2: Portable (`.zip`)
-1. Download `NetoRGB-10.0.0-Portatil-x64.zip` from **[Releases](../../releases/latest)**.
+1. Download `NetoRGB-10.1.0-Portatil-x64.zip` from **[Releases](../../releases/latest)**.
 2. **Before extracting:** right-click the `.zip` file → **Properties** → check **Unblock** → **OK** *(prevents Windows from blocking bundled files)*.
 3. Right-click the `.zip` and choose **Extract All…** to a regular folder (e.g. `Documents` or `Desktop`).
    > ⚠️ Do not run the app from inside the ZIP without extracting first.
