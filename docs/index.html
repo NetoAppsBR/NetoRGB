@@ -29,11 +29,11 @@
     "name": "NetoRGB",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "10.0.0",
+    "softwareVersion": "10.1.0",
     "inLanguage": "pt-BR",
-    "description": "Programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits), com 15 efeitos, controle por voz com Alexa (opcional), atualizador com verificação RSA-3072/SHA-256 e OpenRGB 1.1 incluído.",
-    "featureList": ["15 efeitos de iluminação", "Perfis", "Aviso de conflitos", "Controle por voz com Alexa (Sinric Pro)", "Atualizador com verificação RSA-3072 e SHA-256", "Memória RAM RGB"],
-    "releaseNotes": "https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.0.0",
+    "description": "Programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits), com 15 efeitos, inicialização mais rápida, controle por voz com Alexa (opcional), atualizador com verificação RSA-3072/SHA-256 e OpenRGB 1.1 incluído.",
+    "featureList": ["Inicialização mais rápida dos LEDs", "15 efeitos de iluminação", "Perfis", "Aviso de conflitos", "Controle por voz com Alexa (Sinric Pro)", "Atualizador com verificação RSA-3072 e SHA-256", "Memória RAM RGB"],
+    "releaseNotes": "https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.1.0",
     "url": "https://netoappsbr.github.io/NetoRGB/",
     "downloadUrl": "https://github.com/NetoAppsBR/NetoRGB/releases/latest",
     "image": "https://netoappsbr.github.io/NetoRGB/preview.png",
@@ -290,6 +290,7 @@
     <div class="container nav">
       <div class="brand">Neto<span>RGB</span></div>
       <nav class="nav-links">
+        <a href="#novidades">Novidades</a>
         <a href="#recursos">Recursos</a>
         <a href="#efeitos">Efeitos</a>
         <a href="#download">Download</a>
@@ -303,15 +304,15 @@
 
   <main class="container">
     <section class="hero" style="border-top:none;">
-      <div class="badge">Versão 10.0.0 · Windows 10/11 (64-bit) · Grátis para uso pessoal</div>
+      <div class="badge">Versão 10.1.0 · Windows 10/11 (64-bit) · Grátis para uso pessoal</div>
       <h1>Controle os LEDs RGB do seu PC sem complicação</h1>
       <p class="subtitle">
         Um programa só, simples e em português, para os aparelhos RGB do seu PC compatíveis com o OpenRGB: teclado, mouse, headset, ventoinhas, placa-mãe e outros.
         Já vem pronto no modo Unificado com o OpenRGB 1.1 incluído — é abrir e usar.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-Setup-10.0.0-x64.exe">Baixar Instalador (.exe)</a>
-        <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-10.0.0-Portatil-x64.zip">Baixar Versão Portátil (.zip)</a>
+        <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.0/NetoRGB-Setup-10.1.0-x64.exe">Baixar Instalador (.exe)</a>
+        <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.0/NetoRGB-10.1.0-Portatil-x64.zip">Baixar Versão Portátil (.zip)</a>
         <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB">Ver no GitHub</a>
       </div>
       <p class="cta-note"><a href="#download">Detalhes e código SHA-256</a> · <a href="https://github.com/NetoAppsBR/NetoRGB/releases">Todas as versões</a></p>
@@ -323,15 +324,33 @@
       <p class="preview-hint">Toque ou clique na imagem para ver em tamanho real.</p>
     </section>
 
+    <section id="novidades">
+      <h2>O que mudou na versão 10.1.0</h2>
+      <div class="grid">
+        <div class="card new">
+          <h3>LEDs mais rápidos ao ligar o PC <span class="tag-new">Novo</span></h3>
+          <p>Quando o NetoRGB inicia minimizado com o Windows, ele aplica o último perfil salvo muito mais rápido e faz uma checagem automática de garantia sem sobrescrever nenhum comando manual seu (pela tela, bandeja, perfil ou Alexa).</p>
+        </div>
+        <div class="card new">
+          <h3>Sondagem mais ágil do OpenRGB <span class="tag-new">Novo</span></h3>
+          <p>A detecção inicial do servidor OpenRGB ficou mais ágil tanto no modo embutido quanto no modo de memória RAM RGB, reduzindo o tempo de espera até os dispositivos responderem.</p>
+        </div>
+        <div class="card new">
+          <h3>Rechecagem silenciosa automática <span class="tag-new">Novo</span></h3>
+          <p>Logo após iniciar, o NetoRGB faz uma verificação silenciosa para encontrar controladores que demoram mais para acordar — adicionando só o que faltava, sem piscar nem desconectar os aparelhos que já estão funcionando.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="recursos">
       <h2>Principais recursos</h2>
       <div class="grid">
-        <div class="card new">
-          <h3>Controle por voz com Alexa <span class="tag-new">Novo</span></h3>
+        <div class="card">
+          <h3>Controle por voz com Alexa</h3>
           <p>Opcional e desligado por padrão. Ligue, desligue, mude a cor e o brilho dos LEDs falando com a Alexa, via Sinric Pro. Suas chaves ficam criptografadas só no seu PC. <a href="#alexa">Veja como configurar</a>.</p>
         </div>
-        <div class="card new">
-          <h3>Atualizações seguras <span class="tag-new">Novo</span></h3>
+        <div class="card">
+          <h3>Atualizações seguras</h3>
           <p>O NetoRGB avisa quando sai versão nova e só instala depois de conferir a assinatura digital (RSA-3072) e o código SHA-256 do arquivo. Nada é baixado sem a sua confirmação.</p>
         </div>
         <div class="card">
@@ -384,38 +403,38 @@
     </section>
 
     <section id="download">
-      <h2>Download (v10.0.0)</h2>
+      <h2>Download (v10.1.0)</h2>
       <div class="grid">
         <div class="card">
           <h3>Instalador (recomendado)</h3>
-          <p><strong>Arquivo:</strong> <code>NetoRGB-Setup-10.0.0-x64.exe</code></p>
+          <p><strong>Arquivo:</strong> <code>NetoRGB-Setup-10.1.0-x64.exe</code></p>
           <p style="margin-top:8px;">Cria atalhos no Windows e permite ativar o controle da <strong>memória RAM RGB</strong> direto na instalação (instala o driver PawnIO e cria a tarefa do Windows automaticamente).</p>
           <div class="hash">
             <div class="hash-label">SHA-256 · 16,6 MB</div>
             <div class="hash-row">
-              <code>5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705</code>
-              <button class="copy-btn" type="button" data-copy="5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705">Copiar</button>
+              <code>76eb233427cf7438251afa4c73b74dc722d37648af0068404c907db28d8b2905</code>
+              <button class="copy-btn" type="button" data-copy="76eb233427cf7438251afa4c73b74dc722d37648af0068404c907db28d8b2905">Copiar</button>
             </div>
           </div>
-          <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-Setup-10.0.0-x64.exe">Baixar instalador</a>
+          <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.0/NetoRGB-Setup-10.1.0-x64.exe">Baixar instalador</a>
         </div>
         <div class="card">
           <h3>Versão Portátil (.zip)</h3>
-          <p><strong>Arquivo:</strong> <code>NetoRGB-10.0.0-Portatil-x64.zip</code></p>
+          <p><strong>Arquivo:</strong> <code>NetoRGB-10.1.0-Portatil-x64.zip</code></p>
           <p style="margin-top:8px;">Desbloqueie o ZIP em Propriedades, extraia para uma pasta comum e abra <code>NetoRGB9.exe</code>. Não ativa a memória RAM RGB sozinha.</p>
           <div class="hash">
             <div class="hash-label">SHA-256 · 21,5 MB</div>
             <div class="hash-row">
-              <code>c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e</code>
-              <button class="copy-btn" type="button" data-copy="c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e">Copiar</button>
+              <code>7f58d82390400acaff3a6a896f46b20a83324b7b93df1fb12cb3896cf4006ea4</code>
+              <button class="copy-btn" type="button" data-copy="7f58d82390400acaff3a6a896f46b20a83324b7b93df1fb12cb3896cf4006ea4">Copiar</button>
             </div>
           </div>
-          <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-10.0.0-Portatil-x64.zip">Baixar versão portátil</a>
+          <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.0/NetoRGB-10.1.0-Portatil-x64.zip">Baixar versão portátil</a>
         </div>
       </div>
       <div class="notice">
         <strong>Sobre o aviso do Windows (SmartScreen e Smart App Control):</strong> como o NetoRGB é grátis, independente e não tem certificado digital pago, o Windows pode exibir "O Windows protegeu o computador" (clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>). Em PCs com <strong>Smart App Control</strong> ligado no modo de imposição (Windows 11), executáveis sem assinatura paga podem ser bloqueados pelo próprio Windows.<br><br>
-        <strong>Conferir integridade (SHA-256) no PowerShell:</strong> <code>Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256</code> e compare com o código acima (ou com o <code>SHA256SUMS.txt</code> da <a href="https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.0.0">página da versão</a>).
+        <strong>Conferir integridade (SHA-256) no PowerShell:</strong> <code>Get-FileHash .\NetoRGB-Setup-10.1.0-x64.exe -Algorithm SHA256</code> e compare com o código acima (ou com o <code>SHA256SUMS.txt</code> da <a href="https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.1.0">página da versão</a>).
       </div>
     </section>
 
