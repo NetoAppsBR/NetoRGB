@@ -1,0 +1,18 @@
+{
+    "version":  "10.0.0",
+    "releaseDate":  "2026-12-16",
+    "notes":  {
+                  "pt":  "Integração nativa com Amazon Alexa (Sinric Pro), atualizador automático com verificação criptográfica (RSA-3072) e melhorias gerais de estabilidade.",
+                  "en":  "Native Amazon Alexa integration (Sinric Pro), cryptographically verified automatic updater (RSA-3072), and general stability improvements."
+              },
+    "installer":  {
+                      "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-Setup-10.0.0-x64.exe",
+                      "sha256":  "5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705",
+                      "size":  16628866
+                  },
+    "portable":  {
+                     "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-10.0.0-Portatil-x64.zip",
+                     "sha256":  "c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e",
+                     "size":  21465054
+                 }
+}
