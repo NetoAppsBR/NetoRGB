@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://netoappsbr.github.io/NetoRGB/sitemap.xml

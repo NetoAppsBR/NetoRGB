@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NetoRGB — Controle os LEDs RGB do PC no Windows (grátis)</title>
-  <meta name="description" content="NetoRGB: programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits). Em português, com 15 efeitos, perfis, aviso de conflitos e OpenRGB 1.1 incluído.">
+  <meta name="description" content="NetoRGB: programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits). Em português, com 15 efeitos, perfis, controle por voz com Alexa (opcional), atualizações verificadas e OpenRGB 1.1 incluído.">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0d14">
   <meta name="google-site-verification" content="AiQXWpQ2-8nCx6RLc-6I5xhYns5jzugNJnaBjz29p4I" />
   <link rel="canonical" href="https://netoappsbr.github.io/NetoRGB/">
   <meta property="og:type" content="website">
@@ -12,8 +16,11 @@
   <meta property="og:site_name" content="NetoRGB">
   <meta property="og:url" content="https://netoappsbr.github.io/NetoRGB/">
   <meta property="og:title" content="NetoRGB — Controle os LEDs RGB do PC no Windows">
-  <meta property="og:description" content="Um programa só, simples e em português para controlar os LEDs RGB do PC no Windows 10 e 11. Grátis para uso pessoal.">
+  <meta property="og:description" content="Um programa só, simples e em português para controlar os LEDs RGB do PC no Windows 10 e 11. Agora com controle por voz pela Alexa e atualizações verificadas. Grátis para uso pessoal.">
   <meta property="og:image" content="https://netoappsbr.github.io/NetoRGB/preview.png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Interface principal do NetoRGB">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -23,8 +30,10 @@
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
     "applicationCategory": "UtilitiesApplication",
     "softwareVersion": "10.0.0",
-    "inLanguage": ["pt-BR", "en"],
-    "description": "Programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits), com 15 efeitos e OpenRGB 1.1 incluído.",
+    "inLanguage": "pt-BR",
+    "description": "Programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits), com 15 efeitos, controle por voz com Alexa (opcional), atualizador com verificação RSA-3072/SHA-256 e OpenRGB 1.1 incluído.",
+    "featureList": ["15 efeitos de iluminação", "Perfis", "Aviso de conflitos", "Controle por voz com Alexa (Sinric Pro)", "Atualizador com verificação RSA-3072 e SHA-256", "Memória RAM RGB"],
+    "releaseNotes": "https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.0.0",
     "url": "https://netoappsbr.github.io/NetoRGB/",
     "downloadUrl": "https://github.com/NetoAppsBR/NetoRGB/releases/latest",
     "image": "https://netoappsbr.github.io/NetoRGB/preview.png",
@@ -214,6 +223,66 @@
       font-size: 0.9rem;
       text-align: center;
     }
+    .nav-links a.lang {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .cta-note { margin: -22px 0 30px; font-size: 0.9rem; color: var(--muted); }
+    .preview-wrap a { display: block; }
+    .preview-hint { margin: 10px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .card .btn { margin-top: 14px; }
+    .hash {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .hash-label { font-size: 0.8rem; color: var(--muted); }
+    .hash-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .hash-row code {
+      flex: 1;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      color: #67e8f9;
+      word-break: break-all;
+    }
+    .copy-btn {
+      flex: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+    .steps { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
+    .steps li { margin-bottom: 6px; }
+    .card.new { border-color: rgba(124, 58, 237, 0.55); }
+    .tag-new {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.2);
+      color: #c4b5fd;
+      font-size: 0.72rem;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+    @media (max-width: 640px) {
+      header { position: static; padding: 14px 0; }
+      .nav { justify-content: center; gap: 10px; }
+      .nav-links { justify-content: center; gap: 6px 14px; font-size: 0.9rem; }
+      .hero { padding: 36px 0 28px; }
+      .cta-row .btn { width: 100%; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -227,6 +296,7 @@
         <a href="#historia">História</a>
         <a href="#duvidas">Dúvidas</a>
         <a href="#apoie">Apoie</a>
+        <a class="lang" href="https://github.com/NetoAppsBR/NetoRGB/blob/main/README.en.md" hreflang="en" lang="en" title="Read in English">EN</a>
       </nav>
     </div>
   </header>
@@ -240,18 +310,30 @@
         Já vem pronto no modo Unificado com o OpenRGB 1.1 incluído — é abrir e usar.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/latest">Baixar Instalador (.exe)</a>
-        <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/latest">Baixar Versão Portátil (.zip)</a>
+        <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-Setup-10.0.0-x64.exe">Baixar Instalador (.exe)</a>
+        <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-10.0.0-Portatil-x64.zip">Baixar Versão Portátil (.zip)</a>
         <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB">Ver no GitHub</a>
       </div>
+      <p class="cta-note"><a href="#download">Detalhes e código SHA-256</a> · <a href="https://github.com/NetoAppsBR/NetoRGB/releases">Todas as versões</a></p>
       <div class="preview-wrap">
-        <img src="preview.png" alt="Interface principal do NetoRGB">
+        <a href="preview.png" target="_blank" rel="noopener" title="Abrir a imagem em tamanho real">
+          <img src="preview.jpg" width="1920" height="1080" alt="Interface principal do NetoRGB" fetchpriority="high">
+        </a>
       </div>
+      <p class="preview-hint">Toque ou clique na imagem para ver em tamanho real.</p>
     </section>
 
     <section id="recursos">
       <h2>Principais recursos</h2>
       <div class="grid">
+        <div class="card new">
+          <h3>Controle por voz com Alexa <span class="tag-new">Novo</span></h3>
+          <p>Opcional e desligado por padrão. Ligue, desligue, mude a cor e o brilho dos LEDs falando com a Alexa, via Sinric Pro. Suas chaves ficam criptografadas só no seu PC. <a href="#alexa">Veja como configurar</a>.</p>
+        </div>
+        <div class="card new">
+          <h3>Atualizações seguras <span class="tag-new">Novo</span></h3>
+          <p>O NetoRGB avisa quando sai versão nova e só instala depois de conferir a assinatura digital (RSA-3072) e o código SHA-256 do arquivo. Nada é baixado sem a sua confirmação.</p>
+        </div>
         <div class="card">
           <h3>Pronto na primeira abertura</h3>
           <p>Não precisa ativar nada nas Configurações. O OpenRGB 1.1 incluído inicia automaticamente em segundo plano e detecta seus dispositivos em alguns segundos.</p>
@@ -308,16 +390,32 @@
           <h3>Instalador (recomendado)</h3>
           <p><strong>Arquivo:</strong> <code>NetoRGB-Setup-10.0.0-x64.exe</code></p>
           <p style="margin-top:8px;">Cria atalhos no Windows e permite ativar o controle da <strong>memória RAM RGB</strong> direto na instalação (instala o driver PawnIO e cria a tarefa do Windows automaticamente).</p>
+          <div class="hash">
+            <div class="hash-label">SHA-256 · 16,6 MB</div>
+            <div class="hash-row">
+              <code>5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705</code>
+              <button class="copy-btn" type="button" data-copy="5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705">Copiar</button>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-Setup-10.0.0-x64.exe">Baixar instalador</a>
         </div>
         <div class="card">
           <h3>Versão Portátil (.zip)</h3>
           <p><strong>Arquivo:</strong> <code>NetoRGB-10.0.0-Portatil-x64.zip</code></p>
           <p style="margin-top:8px;">Desbloqueie o ZIP em Propriedades, extraia para uma pasta comum e abra <code>NetoRGB9.exe</code>. Não ativa a memória RAM RGB sozinha.</p>
+          <div class="hash">
+            <div class="hash-label">SHA-256 · 21,5 MB</div>
+            <div class="hash-row">
+              <code>c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e</code>
+              <button class="copy-btn" type="button" data-copy="c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e">Copiar</button>
+            </div>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-10.0.0-Portatil-x64.zip">Baixar versão portátil</a>
         </div>
       </div>
       <div class="notice">
         <strong>Sobre o aviso do Windows (SmartScreen e Smart App Control):</strong> como o NetoRGB é grátis, independente e não tem certificado digital pago, o Windows pode exibir "O Windows protegeu o computador" (clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>). Em PCs com <strong>Smart App Control</strong> ligado no modo de imposição (Windows 11), executáveis sem assinatura paga podem ser bloqueados pelo próprio Windows.<br><br>
-        <strong>Conferir integridade (SHA-256) no PowerShell:</strong> <code>Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256</code> e compare com o arquivo <code>SHA256SUMS.txt</code> do Release.
+        <strong>Conferir integridade (SHA-256) no PowerShell:</strong> <code>Get-FileHash .\NetoRGB-Setup-10.0.0-x64.exe -Algorithm SHA256</code> e compare com o código acima (ou com o <code>SHA256SUMS.txt</code> da <a href="https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.0.0">página da versão</a>).
       </div>
     </section>
 
@@ -343,6 +441,18 @@
       <details>
         <summary>O NetoRGB acessa a internet?</summary>
         <p>O controle dos LEDs funciona 100% offline. O NetoRGB só acessa a internet em três casos opcionais: (1) <strong>Atualizador integrado</strong>, que pergunta uma única vez se você quer checar atualizações 1x/dia (pode desligar em Configurações), valida assinatura RSA-3072 e só baixa do GitHub após sua confirmação; (2) <strong>Controle por voz com Alexa</strong> (desligado por padrão), via serviço externo <strong>Sinric Pro</strong> com chaves salvas criptografadas só no seu PC (Windows DPAPI); e (3) <strong>Memória RAM RGB</strong>, quando você opta por baixar o driver oficial <strong>PawnIO</strong> (driver de kernel opcional, verificado por SHA-256).</p>
+      </details>
+      <details id="alexa">
+        <summary>Como configurar o controle por voz com a Alexa?</summary>
+        <p>É opcional e grátis. Você usa o serviço <strong>Sinric Pro</strong> como ponte entre a Alexa e o NetoRGB:</p>
+        <ol class="steps">
+          <li>Crie uma conta grátis em <a href="https://sinric.pro" rel="noopener">sinric.pro</a>.</li>
+          <li>No painel do Sinric Pro, em <strong>Devices</strong>, adicione um dispositivo do tipo <strong>Smart Light Bulb</strong> (lâmpada inteligente) com o nome <strong>Neto RGB</strong>. Copie o <strong>DeviceId</strong> dele.</li>
+          <li>Em <strong>Credentials</strong>, copie o <strong>AppKey</strong> e o <strong>AppSecret</strong>.</li>
+          <li>No NetoRGB, abra <strong>Configurações</strong>, marque <strong>"Ativar controle por voz (Alexa)"</strong>, clique em <strong>"Configurar Alexa…"</strong>, cole as três chaves, clique em <strong>Testar conexão</strong> e depois em <strong>Salvar</strong>.</li>
+          <li>No app da Alexa, ative a skill <strong>Sinric Pro</strong>, entre com a mesma conta e peça para descobrir dispositivos. Pronto: "Alexa, ligar Neto RGB", "Alexa, mudar Neto RGB para azul", "Alexa, definir Neto RGB para 50 por cento".</li>
+        </ol>
+        <p>As chaves ficam criptografadas pelo Windows (DPAPI) só no seu PC e nunca são exibidas de novo. Nunca compartilhe AppKey, AppSecret ou DeviceId com ninguém, nem em Issues do GitHub.</p>
       </details>
       <details>
         <summary>Por que não usar só o OpenRGB?</summary>
@@ -372,16 +482,64 @@
           <div style="font-size:0.85rem; color:var(--muted);">Chave Pix aleatória</div>
           <code id="pix-key">969c9844-a6cc-426d-a8fd-e718f8aabb32</code>
         </div>
-        <button class="btn btn-secondary" type="button" onclick="navigator.clipboard.writeText(document.getElementById('pix-key').textContent); this.textContent='Copiado!';">Copiar chave Pix</button>
+        <button class="btn btn-secondary" type="button" data-copy-target="pix-key">Copiar chave Pix</button>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>NetoRGB · Licença: <a href="https://github.com/NetoAppsBR/NetoRGB/blob/main/LICENSE">LICENSE</a></p>
+      <p>NetoRGB · <a href="https://github.com/NetoAppsBR/NetoRGB/blob/main/LICENSE">Licença</a> · <a href="https://github.com/NetoAppsBR/NetoRGB/blob/main/SECURITY.md">Segurança e verificação de atualizações</a> · <a href="https://github.com/NetoAppsBR/NetoRGB/issues/new/choose">Relatar problema</a> · <a href="https://github.com/NetoAppsBR/NetoRGB/blob/main/README.en.md" hreflang="en" lang="en">English</a></p>
       <p>Fornecido "no estado em que se encontra", sem garantia e por sua conta e risco. Projeto independente, não afiliado a HyperX, XPG, Galax, Delux, Amazon/Alexa, Sinric Pro, PawnIO ou OpenRGB. Inclui o OpenRGB 1.1 portátil oficial sem modificações (licença GPL-2.0), com código-fonte disponível na aba Releases.</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      function feedback(btn, ok) {
+        var original = btn.getAttribute('data-label') || btn.textContent;
+        btn.setAttribute('data-label', original);
+        btn.textContent = ok ? 'Copiado!' : 'Não deu para copiar: selecione o texto';
+        setTimeout(function () { btn.textContent = original; }, ok ? 2000 : 4000);
+      }
+      function openFromHash() {
+        if (!location.hash) return;
+        var el = document.getElementById(location.hash.slice(1));
+        if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+      }
+      window.addEventListener('hashchange', openFromHash);
+      openFromHash();
+      document.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('[data-copy], [data-copy-target]');
+        if (!btn) return;
+        var text = btn.getAttribute('data-copy');
+        if (!text) {
+          var el = document.getElementById(btn.getAttribute('data-copy-target'));
+          text = el ? el.textContent.trim() : '';
+        }
+        if (!text) return;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () { feedback(btn, true); },
+            function () { feedback(btn, fallbackCopy(text)); }
+          );
+        } else {
+          feedback(btn, fallbackCopy(text));
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
