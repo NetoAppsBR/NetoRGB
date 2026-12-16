@@ -1,18 +1,18 @@
 {
-    "version":  "10.0.0",
+    "version":  "10.1.0",
     "releaseDate":  "2026-12-16",
     "notes":  {
-                  "pt":  "Integração nativa com Amazon Alexa (Sinric Pro), atualizador automático com verificação criptográfica (RSA-3072) e melhorias gerais de estabilidade.",
-                  "en":  "Native Amazon Alexa integration (Sinric Pro), cryptographically verified automatic updater (RSA-3072), and general stability improvements."
+                  "pt":  "Versão 10.1.0: inicialização mais rápida dos LEDs ao ligar o Windows minimizado, sondagem mais ágil do OpenRGB e rechecagem silenciosa incremental para controladores lentos.",
+                  "en":  "Version 10.1.0: faster LED startup when launching minimized with Windows, quicker OpenRGB probing, and silent incremental re-check for slower controllers."
               },
     "installer":  {
-                      "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-Setup-10.0.0-x64.exe",
-                      "sha256":  "5eff678231d14e2222395ff575665d1cb85d776bfd77f92be9186e93d155c705",
-                      "size":  16628866
+                      "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.0/NetoRGB-Setup-10.1.0-x64.exe",
+                      "sha256":  "76eb233427cf7438251afa4c73b74dc722d37648af0068404c907db28d8b2905",
+                      "size":  16631685
                   },
     "portable":  {
-                     "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.0.0/NetoRGB-10.0.0-Portatil-x64.zip",
-                     "sha256":  "c8df84202f6153535ab85a64067aeb6e3336647bb4781038b6a8a8526db59a9e",
-                     "size":  21465054
+                     "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.0/NetoRGB-10.1.0-Portatil-x64.zip",
+                     "sha256":  "7f58d82390400acaff3a6a896f46b20a83324b7b93df1fb12cb3896cf4006ea4",
+                     "size":  21467832
                  }
 }
