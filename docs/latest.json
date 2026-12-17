@@ -1,18 +1,18 @@
 {
-    "version":  "10.1.0",
-    "releaseDate":  "2026-12-16",
+    "version":  "10.1.2",
+    "releaseDate":  "2026-12-17",
     "notes":  {
-                  "pt":  "Versão 10.1.0: inicialização mais rápida dos LEDs ao ligar o Windows minimizado, sondagem mais ágil do OpenRGB e rechecagem silenciosa incremental para controladores lentos.",
-                  "en":  "Version 10.1.0: faster LED startup when launching minimized with Windows, quicker OpenRGB probing, and silent incremental re-check for slower controllers."
+                  "pt":  "Versão 10.1.2: nova chavinha de Aplicação automática direto na tela principal, Configurações redesenhadas em 2 cards com Opções avançadas, modo Unificado e restauração de perfil sempre ativos.",
+                  "en":  "Version 10.1.2: new Auto-apply toggle right on the main window, streamlined 2-card Settings with Advanced options, and Unified mode plus profile restore always enabled."
               },
     "installer":  {
-                      "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.0/NetoRGB-Setup-10.1.0-x64.exe",
-                      "sha256":  "76eb233427cf7438251afa4c73b74dc722d37648af0068404c907db28d8b2905",
-                      "size":  16631685
+                      "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.2/NetoRGB-Setup-10.1.2-x64.exe",
+                      "sha256":  "57cf3f0c161afb952d36048885dceaab1f3d04613be581b308ae76e88fcf0663",
+                      "size":  16637501
                   },
     "portable":  {
-                     "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.0/NetoRGB-10.1.0-Portatil-x64.zip",
-                     "sha256":  "7f58d82390400acaff3a6a896f46b20a83324b7b93df1fb12cb3896cf4006ea4",
-                     "size":  21467832
+                     "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.2/NetoRGB-10.1.2-Portatil-x64.zip",
+                     "sha256":  "224369d7dcc14cb51936f47f517ec80f50a52abb91a3dc2c02a3c2f1fe2238dd",
+                     "size":  21469817
                  }
 }
