@@ -21,9 +21,10 @@
 
 ## 🆕 Novidades da versão 10.1.2
 
-- **Aplicação automática direto na tela principal:** agora você liga e desliga o modo ao vivo em um clique na barra inferior, com chavinha moderna. Quando ligada, aparece em barra única (`Aplicação automática (Ao vivo)`); quando desligada, libera o botão azul **Aplicar aos sincronizados** ao lado da chavinha.
-- **Configurações redesenhadas e mais limpas:** tela inicial enxuta com apenas 2 cards (**Aparência e Sistema** + **Alexa e Atualizações**) e chavinhas modernas, além de uma sub-tela dedicada **Opções avançadas e diagnóstico** para hardware, modo seguro, logs, extensões e diagnóstico.
-- **Padrões simplificados:** modo de controle sempre **Unificado** (OpenRGB + Nativo) e **Restaurar último perfil ao abrir** sempre ativo por padrão.
+- **Aplicação automática direto na tela principal:** agora você liga e desliga o modo ao vivo em um clique na barra inferior, com um interruptor dedicado. Quando ligado, aparece em barra única (`Aplicação automática (Ao vivo)`); quando desligado, libera o botão azul **Aplicar aos sincronizados** ao lado do interruptor.
+- **Configurações redesenhadas e mais limpas:** tela inicial enxuta com apenas 2 cards (**Aparência e Sistema** + **Alexa e Atualizações**) e interruptores modernos, além de uma sub-tela dedicada **Opções avançadas e diagnóstico** para hardware, modo seguro, logs, extensões e diagnóstico.
+- **Padrões simplificados:** modo de controle sempre **Unificado** (OpenRGB + Nativo) e restauração do último perfil **sempre automática ao abrir**.
+- **Atualização preservada:** quem atualiza de uma versão anterior mantém todos os perfis, configurações e a integração com a Alexa (quem usava outro modo de controle passa automaticamente para o Unificado).
 
 ---
 
@@ -31,21 +32,21 @@
 
 - **Pronto para usar ao abrir:** já vem no modo **Unificado (OpenRGB + Nativo)** como padrão, com o **OpenRGB 1.1** portátil embutido iniciando automaticamente em segundo plano — seus dispositivos aparecem em poucos segundos, sem precisar ativar nada nas Configurações.
 - **15 efeitos de iluminação:** Cor fixa, Respiração, Noite estrelada, Apagado, Ciclo suave, Onda arco-íris, Aurora, Cometa, Visor, Tempestade, Chuva, Brasa, Batimento, Gradiente fixo e Modo Cinema.
-- **Perfis personalizáveis:** salve suas combinações favoritas e ative **"Restaurar último perfil ao abrir"** para voltar tudo automático ao iniciar.
+- **Perfis personalizáveis:** salve suas combinações favoritas — o último perfil utilizado é restaurado automaticamente sempre que o NetoRGB abre.
 - **Controle por voz com Alexa (opcional):** integração via **Sinric Pro** (desligada por padrão) para ligar, desligar, mudar cor e brilho dos LEDs por voz. Suas chaves ficam criptografadas apenas no seu PC usando Windows DPAPI.
 - **Atualizador integrado (opcional):** verifique atualizações em **Configurações** (manualmente ou 1x por dia, com sua permissão). Cada atualização é validada com assinatura digital **RSA-3072** e hash **SHA-256**, e nada é baixado ou instalado sem sua confirmação.
 - **Sincronizado ou individual:** aplique o mesmo visual em tudo de uma vez ou configure cada dispositivo separado na barra lateral.
 - **Aviso automático de conflitos:** ao abrir, o NetoRGB detecta e avisa se houver outros softwares RGB rodando (iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, NGENUITY, entre outros).
 - **Português e Inglês:** detecta automaticamente o idioma do Windows, com opção para trocar manualmente em **Configurações**.
 - **Atalho rápido na bandeja do Windows:** desligue ou restaure os LEDs com um clique perto do relógio.
-- **Sem pedir administrador:** o NetoRGB roda como usuário comum para periféricos USB e placas-mãe USB.
+- **Uso como usuário comum:** o NetoRGB roda como usuário comum para controlar dispositivos USB; apenas o instalador e a ativação opcional do controle de memória RAM RGB (que instala o driver PawnIO e cria a tarefa do Windows) pedem autorização de administrador (UAC).
 - **Feedback com privacidade:** gere relatórios de teste direto pelo programa — seu nome de usuário, nome do PC, caminhos de pastas e IP são ocultados automaticamente.
 
 ---
 
 ## 💬 Por que eu criei o NetoRGB
 
-Oi, eu sou o Neto. Não sou uma empresa nem programador: sou um amador entusiasta de IA e tecnologia. Cansei de ter vários aplicativos só para configurar os LEDs do meu PC e resolvi criar o meu. A ideia, as decisões e os testes no meu PC são meus; o código foi escrito com ajuda de IAs. O NetoRGB nasceu disso: um programa só, simples e em português. Se algo não funcionar, [me conte](../../issues) que eu tento melhorar.
+Oi, eu sou o Neto. Criei este projeto porque queria controlar a iluminação do meu PC sem depender de vários aplicativos. Eu cuido da ideia, das decisões e dos testes no meu próprio PC, e desenvolvi o código com a ajuda de ferramentas de IA. Se algo não funcionar, [conte para mim](../../issues) — vou tentar melhorar.
 
 ---
 
@@ -72,7 +73,7 @@ Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos d
 | `NetoRGB-Setup-10.1.2-x64.exe` | `57cf3f0c161afb952d36048885dceaab1f3d04613be581b308ae76e88fcf0663` |
 | `NetoRGB-10.1.2-Portatil-x64.zip` | `224369d7dcc14cb51936f47f517ec80f50a52abb91a3dc2c02a3c2f1fe2238dd` |
 
-> **Aviso do Windows (SmartScreen e Smart App Control):** como o programa é grátis, independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"* (clique em **Mais informações** → **Executar assim mesmo**). Em PCs com o **Smart App Control** do Windows 11 ligado no modo de imposição, o Windows pode bloquear executáveis sem assinatura paga por completo — nesse caso o bloqueio é uma regra do próprio Windows.
+> **Aviso do Windows (SmartScreen e Smart App Control):** baixe o NetoRGB apenas pela página oficial de **[Releases](../../releases/latest)** e confira o hash **SHA-256** antes de executar. Como o programa é grátis, independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"* — após confirmar que o arquivo veio da fonte oficial e que o SHA-256 bate, você pode clicar em **Mais informações** → **Executar assim mesmo**. Em PCs com o **Smart App Control** do Windows 11 ligado no modo de imposição, o Windows pode bloquear aplicativos sem certificado pago por completo.
 
 ---
 
@@ -84,11 +85,10 @@ Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos d
 3. Abra o **NetoRGB** pelo atalho criado e aguarde alguns segundos — o OpenRGB incluído inicia sozinho e detecta seus dispositivos automaticamente.
 
 ### Opção 2: Versão Portátil (`.zip`)
-1. Baixe `NetoRGB-10.1.2-Portatil-x64.zip` na aba **[Releases](../../releases/latest)**.
-2. **Antes de extrair:** clique com o botão direito no arquivo `.zip` → **Propriedades** → marque **Desbloquear** → **OK** *(evita que o Windows bloqueie os arquivos do programa)*.
-3. Clique com o botão direito no `.zip` e escolha **Extrair tudo…** para uma pasta comum (ex.: `Documentos` ou `Área de Trabalho`).
-   > ⚠️ Não abra o programa de dentro do ZIP sem extrair antes.
-4. Entre na pasta extraída, abra `NetoRGB9.exe` e aguarde alguns segundos para os dispositivos aparecerem automaticamente.
+1. Baixe `NetoRGB-10.1.2-Portatil-x64.zip` na página oficial de **[Releases](../../releases/latest)**.
+2. Confira o hash **SHA-256** do arquivo baixado (comparando com a tabela acima ou com `SHA256SUMS.txt`).
+3. Se o Windows bloquear o arquivo baixado, clique com o botão direito no `.zip` → **Propriedades** → marque **Desbloquear** → **OK**.
+4. Extraia tudo para uma pasta comum (ex.: `Documentos` ou `Área de Trabalho`) e abra `NetoRGB9.exe` *(não abra de dentro do ZIP sem extrair antes)*.
 
 ---
 
@@ -107,7 +107,7 @@ O controle dos seus LEDs funciona 100% offline. O NetoRGB só acessa a internet 
 <details>
 <summary><b>Meus periféricos USB apareceram, mas minha memória RAM RGB não (O que é o PawnIO?)</b></summary>
 
-O NetoRGB nunca pede para você executar o programa como administrador — periféricos USB e placas-mãe com controlador ARGB via USB funcionam direto.
+O NetoRGB roda como usuário comum para controlar dispositivos USB e placas-mãe com controlador ARGB via USB. Já o instalador e a ativação opcional do controle de memória RAM RGB (que instala o driver PawnIO e cria a tarefa do Windows) pedem autorização de administrador (UAC).
 
 Para controlar **memória RAM RGB**, o Windows exige acesso ao barramento interno `SMBus/I2C` da placa-mãe. Para isso existe o **PawnIO**, um driver de kernel assinado e de código aberto usado pelo OpenRGB para ler/escrever os LEDs da memória RAM com segurança. **Ele é 100% opcional**:
 - **Pelo instalador:** marque a opção **"Ativar controle da memória RAM RGB"** durante a instalação. O instalador baixa o PawnIO oficial (conferindo o SHA-256) e cria automaticamente uma tarefa do Windows para a RAM.
@@ -122,10 +122,10 @@ Para controlar **memória RAM RGB**, o Windows exige acesso ao barramento intern
 É opcional e grátis. O NetoRGB usa o serviço **Sinric Pro** como ponte entre a Alexa e o seu PC:
 
 1. Crie uma conta grátis em [sinric.pro](https://sinric.pro).
-2. No painel do Sinric Pro, em **Devices**, adicione um dispositivo do tipo **Smart Light Bulb** (lâmpada inteligente) com o nome **Neto RGB**. Copie o **DeviceId** dele.
+2. No painel do Sinric Pro, em **Devices**, adicione um dispositivo do tipo **Smart Light Bulb** (lâmpada inteligente) com o nome **NetoRGB**. Copie o **DeviceId** dele.
 3. Em **Credentials**, copie o **AppKey** e o **AppSecret**.
-4. No NetoRGB, abra **Configurações**, marque **"Ativar controle por voz (Alexa)"**, clique em **"Configurar Alexa…"**, cole as três chaves, clique em **Testar conexão** e depois em **Salvar**.
-5. No app da Alexa, ative a skill **Sinric Pro**, entre com a mesma conta e peça para descobrir dispositivos. Pronto: *"Alexa, ligar Neto RGB"*, *"Alexa, mudar Neto RGB para azul"*, *"Alexa, definir Neto RGB para 50 por cento"*.
+4. No NetoRGB, abra **Configurações**, ative o interruptor **"Ativar controle por voz (Alexa)"**, clique em **"Configurar Alexa…"**, cole as três chaves, clique em **Testar conexão** e depois em **Salvar**.
+5. No app da Alexa, ative a skill **Sinric Pro**, entre com a mesma conta e peça para descobrir dispositivos. Pronto: *"Alexa, ligar NetoRGB"*, *"Alexa, mudar NetoRGB para azul"*, *"Alexa, definir NetoRGB para 50 por cento"*.
 
 As chaves ficam criptografadas pelo Windows (DPAPI) só no seu PC e nunca são exibidas de novo. **Nunca compartilhe AppKey, AppSecret ou DeviceId**, nem em Issues aqui do GitHub.
 
