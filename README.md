@@ -10,7 +10,7 @@
 [![Plataforma](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-gr%C3%A1tis_para_uso_pessoal-16a34a?style=for-the-badge)](LICENSE)
 
-[Baixar agora](#-download) • [Novidades](#-novidades-da-versão-1010) • [Recursos](#-recursos) • [Por que eu criei](#-por-que-eu-criei-o-netorgb) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Site](https://netoappsbr.github.io/NetoRGB/)
+[Baixar agora](#-download) • [Novidades](#-novidades-da-versão-1012) • [Recursos](#-recursos) • [Por que eu criei](#-por-que-eu-criei-o-netorgb) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Site](https://netoappsbr.github.io/NetoRGB/)
 
 <br><br>
 <img src="preview.png?v=2" alt="Tela do NetoRGB" width="850">
@@ -19,11 +19,11 @@
 
 ---
 
-## 🆕 Novidades da versão 10.1.0
+## 🆕 Novidades da versão 10.1.2
 
-- **Inicialização mais rápida dos LEDs:** quando o NetoRGB inicia minimizado com o Windows, ele aplica o último perfil salvo muito mais rápido e faz uma checagem automática de garantia em segundo plano — sem nunca sobrescrever um comando manual seu (pela tela, bandeja, troca de perfil ou Alexa).
-- **Sondagem mais ágil do OpenRGB:** detecção mais rápida do servidor OpenRGB (tanto no modo embutido quanto no modo de memória RAM RGB) e estabilização otimizada dos dispositivos.
-- **Rechecagem silenciosa incremental:** faz uma verificação automática extra logo após iniciar para encontrar controladores mais lentos, adicionando apenas os novos aparelhos sem piscar nem desconectar os que já estão funcionando.
+- **Aplicação automática direto na tela principal:** agora você liga e desliga o modo ao vivo em um clique na barra inferior, com chavinha moderna. Quando ligada, aparece em barra única (`Aplicação automática (Ao vivo)`); quando desligada, libera o botão azul **Aplicar aos sincronizados** ao lado da chavinha.
+- **Configurações redesenhadas e mais limpas:** tela inicial enxuta com apenas 2 cards (**Aparência e Sistema** + **Alexa e Atualizações**) e chavinhas modernas, além de uma sub-tela dedicada **Opções avançadas e diagnóstico** para hardware, modo seguro, logs, extensões e diagnóstico.
+- **Padrões simplificados:** modo de controle sempre **Unificado** (OpenRGB + Nativo) e **Restaurar último perfil ao abrir** sempre ativo por padrão.
 
 ---
 
@@ -55,22 +55,22 @@ Baixe a versão mais recente na aba **[Releases](../../releases/latest)**:
 
 | Versão | Arquivo | Recomendado para |
 | :--- | :--- | :--- |
-| **Instalador (Windows 64-bit)** | `NetoRGB-Setup-10.1.0-x64.exe` | Quem quer instalar normalmente com atalho pronto e suporte opcional à memória RAM RGB |
-| **Portátil (ZIP)** | `NetoRGB-10.1.0-Portatil-x64.zip` | Quem prefere só extrair e abrir, sem instalar nada |
+| **Instalador (Windows 64-bit)** | `NetoRGB-Setup-10.1.2-x64.exe` | Quem quer instalar normalmente com atalho pronto e suporte opcional à memória RAM RGB |
+| **Portátil (ZIP)** | `NetoRGB-10.1.2-Portatil-x64.zip` | Quem prefere só extrair e abrir, sem instalar nada |
 
 ### Conferindo a integridade (SHA-256)
 Todo Release inclui o arquivo `SHA256SUMS.txt`. Para conferir o hash do arquivo baixado no PowerShell:
 
 ```powershell
-Get-FileHash .\NetoRGB-Setup-10.1.0-x64.exe -Algorithm SHA256
+Get-FileHash .\NetoRGB-Setup-10.1.2-x64.exe -Algorithm SHA256
 ```
 
-Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos da v10.1.0 são:
+Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos da v10.1.2 são:
 
 | Arquivo | SHA-256 |
 | :--- | :--- |
-| `NetoRGB-Setup-10.1.0-x64.exe` | `76eb233427cf7438251afa4c73b74dc722d37648af0068404c907db28d8b2905` |
-| `NetoRGB-10.1.0-Portatil-x64.zip` | `7f58d82390400acaff3a6a896f46b20a83324b7b93df1fb12cb3896cf4006ea4` |
+| `NetoRGB-Setup-10.1.2-x64.exe` | `57cf3f0c161afb952d36048885dceaab1f3d04613be581b308ae76e88fcf0663` |
+| `NetoRGB-10.1.2-Portatil-x64.zip` | `224369d7dcc14cb51936f47f517ec80f50a52abb91a3dc2c02a3c2f1fe2238dd` |
 
 > **Aviso do Windows (SmartScreen e Smart App Control):** como o programa é grátis, independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"* (clique em **Mais informações** → **Executar assim mesmo**). Em PCs com o **Smart App Control** do Windows 11 ligado no modo de imposição, o Windows pode bloquear executáveis sem assinatura paga por completo — nesse caso o bloqueio é uma regra do próprio Windows.
 
@@ -79,12 +79,12 @@ Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos d
 ## 🚀 Como usar
 
 ### Opção 1: Instalador (`.exe`)
-1. Baixe `NetoRGB-Setup-10.1.0-x64.exe` na aba **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB-Setup-10.1.2-x64.exe` na aba **[Releases](../../releases/latest)**.
 2. Execute o instalador e siga os passos na tela.
 3. Abra o **NetoRGB** pelo atalho criado e aguarde alguns segundos — o OpenRGB incluído inicia sozinho e detecta seus dispositivos automaticamente.
 
 ### Opção 2: Versão Portátil (`.zip`)
-1. Baixe `NetoRGB-10.1.0-Portatil-x64.zip` na aba **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB-10.1.2-Portatil-x64.zip` na aba **[Releases](../../releases/latest)**.
 2. **Antes de extrair:** clique com o botão direito no arquivo `.zip` → **Propriedades** → marque **Desbloquear** → **OK** *(evita que o Windows bloqueie os arquivos do programa)*.
 3. Clique com o botão direito no `.zip` e escolha **Extrair tudo…** para uma pasta comum (ex.: `Documentos` ou `Área de Trabalho`).
    > ⚠️ Não abra o programa de dentro do ZIP sem extrair antes.
