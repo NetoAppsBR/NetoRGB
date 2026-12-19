@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NetoRGB — Controle os LEDs RGB do PC no Windows (grátis)</title>
-  <meta name="description" content="NetoRGB: programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits). Em português, com 15 efeitos, perfis, controle por voz com Alexa (opcional), atualizações verificadas e OpenRGB 1.1 incluído.">
+  <meta name="description" content="NetoRGB: programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits). Em português, com 15 efeitos, perfis, automações, controle por voz com Alexa (opcional), atualizações verificadas e OpenRGB 1.1 incluído.">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,10 +16,10 @@
   <meta property="og:site_name" content="NetoRGB">
   <meta property="og:url" content="https://netoappsbr.github.io/NetoRGB/">
   <meta property="og:title" content="NetoRGB — Controle os LEDs RGB do PC no Windows">
-  <meta property="og:description" content="Um programa só, simples e em português para controlar os LEDs RGB do PC no Windows 10 e 11. Agora com controle por voz pela Alexa e atualizações verificadas. Grátis para uso pessoal.">
+  <meta property="og:description" content="Um programa só, simples e em português para controlar os LEDs RGB do PC no Windows 10 e 11. Agora com automações por programa e horário. Grátis para uso pessoal.">
   <meta property="og:image" content="https://netoappsbr.github.io/NetoRGB/preview.png">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1080">
+  <meta property="og:image:width" content="973">
+  <meta property="og:image:height" content="659">
   <meta property="og:image:alt" content="Interface principal do NetoRGB">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -29,11 +29,11 @@
     "name": "NetoRGB",
     "operatingSystem": "Windows 10, Windows 11 (64-bit)",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "10.1.2",
-    "inLanguage": "pt-BR",
-    "description": "Programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits), com 15 efeitos, aplicação automática na tela principal, configurações simplificadas, controle por voz com Alexa (opcional), atualizador com verificação RSA-3072/SHA-256 e OpenRGB 1.1 incluído.",
-    "featureList": ["Aplicação automática na tela principal", "Configurações simplificadas em 2 cards", "15 efeitos de iluminação", "Perfis", "Aviso de conflitos", "Controle por voz com Alexa (Sinric Pro)", "Atualizador com verificação RSA-3072 e SHA-256", "Memória RAM RGB"],
-    "releaseNotes": "https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.1.2",
+    "softwareVersion": "10.1.3",
+    "inLanguage": ["pt-BR", "en"],
+    "description": "Programa grátis para uso pessoal para controlar os LEDs RGB do PC no Windows 10 e 11 (64 bits), com 15 efeitos, perfis, automações por programa e horário, controle por voz com Alexa (opcional), atualizador com verificação RSA-3072/SHA-256 e OpenRGB 1.1 incluído.",
+    "featureList": ["15 efeitos de iluminação", "Perfis", "Automações por programa e horário", "Aplicação automática na tela principal", "Aviso de conflitos", "Controle por voz com Alexa (Sinric Pro)", "Atualizador com verificação RSA-3072 e SHA-256", "Memória RAM RGB"],
+    "releaseNotes": "https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.1.3",
     "url": "https://netoappsbr.github.io/NetoRGB/",
     "downloadUrl": "https://github.com/NetoAppsBR/NetoRGB/releases/latest",
     "image": "https://netoappsbr.github.io/NetoRGB/preview.png",
@@ -176,8 +176,55 @@
       border-radius: 999px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
+      font: inherit;
       font-size: 0.9rem;
       color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.12s ease;
+    }
+    .pill:hover,
+    .pill:focus-visible,
+    .pill[aria-expanded="true"] {
+      border-color: var(--accent-2);
+      outline: none;
+    }
+    .pill:focus-visible {
+      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.35);
+    }
+    .effect-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 300px;
+      max-width: calc(100vw - 16px);
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+    .effect-preview[hidden] { display: none; }
+    .effect-preview canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #090b11;
+      border: 1px solid var(--border);
+    }
+    .effect-preview-name {
+      margin-top: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .effect-preview-desc {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--muted);
     }
 
     .notice {
@@ -231,6 +278,7 @@
       font-weight: 600;
     }
     .cta-note { margin: -22px 0 30px; font-size: 0.9rem; color: var(--muted); }
+    .notice.before-open { margin: 0 auto 30px; max-width: 860px; text-align: left; }
     .preview-wrap a { display: block; }
     .preview-hint { margin: 10px 0 0; font-size: 0.85rem; color: var(--muted); }
     .card .btn { margin-top: 14px; }
@@ -304,40 +352,48 @@
 
   <main class="container">
     <section class="hero" style="border-top:none;">
-      <div class="badge">Versão 10.1.2 · Windows 10/11 (64-bit) · Grátis para uso pessoal</div>
+      <div class="badge">Versão 10.1.3 · Windows 10/11 (64-bit) · Grátis para uso pessoal</div>
       <h1>Controle os LEDs RGB do seu PC sem complicação</h1>
       <p class="subtitle">
         Um só programa, simples e em português, para os dispositivos RGB do seu PC compatíveis com o OpenRGB: teclado, mouse, headset, ventoinhas, placa-mãe e outros.
         Já vem pronto no modo Unificado com o OpenRGB 1.1 incluído — é abrir e usar.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.2/NetoRGB-Setup-10.1.2-x64.exe">Baixar Instalador (.exe)</a>
-        <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.2/NetoRGB-10.1.2-Portatil-x64.zip">Baixar Versão Portátil (.zip)</a>
+        <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.3/NetoRGB-Setup-10.1.3-x64.exe">Baixar Instalador (.exe)</a>
+        <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.3/NetoRGB-10.1.3-Portatil-x64.zip">Baixar Versão Portátil (.zip)</a>
         <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB">Ver no GitHub</a>
       </div>
       <p class="cta-note"><a href="#download">Detalhes e código SHA-256</a> · <a href="https://github.com/NetoAppsBR/NetoRGB/releases">Todas as versões</a></p>
+      <div class="notice before-open">
+        <strong>Antes de abrir, feche os outros programas de RGB.</strong> Dois programas mandando cor ao mesmo tempo fazem os LEDs piscarem ou voltarem para outra cor. Feche iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, Razer Synapse, G HUB, NGENUITY e parecidos. O NetoRGB avisa se encontrar algum aberto.<br><br>
+        <strong>Usa memória RAM RGB?</strong> HWiNFO, AIDA64, FanControl e CPU-Z também atrapalham. O NetoRGB pausa só a RAM e retoma quando você os fecha.
+      </div>
       <div class="preview-wrap">
         <a href="preview.png" target="_blank" rel="noopener" title="Abrir a imagem em tamanho real">
-          <img src="preview.jpg" width="1920" height="1080" alt="Interface principal do NetoRGB" fetchpriority="high">
+          <img src="preview.jpg" width="973" height="659" alt="Interface principal do NetoRGB" fetchpriority="high">
         </a>
       </div>
       <p class="preview-hint">Toque ou clique na imagem para ver em tamanho real.</p>
     </section>
 
     <section id="novidades">
-      <h2>O que mudou na versão 10.1.2</h2>
+      <h2>O que mudou na versão 10.1.3</h2>
       <div class="grid">
         <div class="card new">
-          <h3>Aplicação automática na tela principal <span class="tag-new">Novo</span></h3>
-          <p>Ligue e desligue o modo ao vivo em um clique na barra inferior com um interruptor dedicado. Ligado, mostra a barra limpa de aplicação automática; desligado, libera o botão azul <strong>Aplicar aos sincronizados</strong> ao lado.</p>
+          <h3>Automações <span class="tag-new">Novo</span></h3>
+          <p>O perfil muda sozinho quando você abre um programa ou jogo e volta ao anterior quando fecha. Também dá para apagar os LEDs ou aplicar um perfil em um horário. Fica em <strong>Configurações › Automações</strong>.</p>
         </div>
         <div class="card new">
-          <h3>Configurações redesenhadas <span class="tag-new">Novo</span></h3>
-          <p>Tela inicial mais limpa com apenas 2 cards (<strong>Aparência e Sistema</strong> + <strong>Alexa e Atualizações</strong>) e interruptores modernos, além de uma sub-tela dedicada de <strong>Opções avançadas e diagnóstico</strong>.</p>
+          <h3>Ajustes para memória DDR5 <span class="tag-new">Novo</span></h3>
+          <p>Com a RAM RGB ativada em DDR5, o OpenRGB continua em segundo plano depois que você fecha o NetoRGB, para evitar travamentos em uma nova detecção. <a href="#ddr5">Veja o que muda</a>.</p>
         </div>
         <div class="card new">
-          <h3>Padrões simplificados <span class="tag-new">Novo</span></h3>
-          <p>O modo de controle <strong>Unificado</strong> (OpenRGB + Nativo) fica sempre ativo e o último perfil é restaurado automaticamente sempre que o NetoRGB abre. Quem atualiza mantém perfis, configurações e Alexa intactos.</p>
+          <h3>Tela mais simples <span class="tag-new">Novo</span></h3>
+          <p>Escolher um perfil já aplica as cores, e os efeitos extras ficam em uma grade com cores. Se nada for encontrado, aparece o botão <strong>Detectar dispositivos</strong>.</p>
+        </div>
+        <div class="card new">
+          <h3>Alexa e correções <span class="tag-new">Novo</span></h3>
+          <p>A Alexa entende novos nomes de perfil, como "modo noite" e "modo jogo". Também há correções na memória RAM e no Modo seguro, e a Iluminação Dinâmica do Windows 11 sozinha não abre mais o aviso de conflitos.</p>
         </div>
       </div>
     </section>
@@ -346,12 +402,16 @@
       <h2>Principais recursos</h2>
       <div class="grid">
         <div class="card">
+          <h3>Automações por programa e horário</h3>
+          <p>Escolha um perfil para cada jogo ou programa e defina um horário para apagar os LEDs ou trocar de perfil. Tudo funciona no seu PC, sem internet.</p>
+        </div>
+        <div class="card">
           <h3>Controle por voz com Alexa</h3>
           <p>Opcional e desligado por padrão. Ligue, desligue, mude a cor e o brilho dos LEDs falando com a Alexa, via Sinric Pro. Suas chaves ficam criptografadas só no seu PC. <a href="#alexa">Veja como configurar</a>.</p>
         </div>
         <div class="card">
           <h3>Atualizações seguras</h3>
-          <p>O NetoRGB avisa quando sai versão nova e só instala depois de conferir a assinatura digital (RSA-3072) e o código SHA-256 do arquivo. Nada é baixado sem a sua confirmação.</p>
+          <p>O NetoRGB verifica 1 vez por dia se há versão nova (dá para desligar) e só instala depois de conferir a assinatura digital (RSA-3072) e o código SHA-256 do arquivo. Nada é baixado sem a sua confirmação.</p>
         </div>
         <div class="card">
           <h3>Pronto na primeira abertura</h3>
@@ -363,7 +423,7 @@
         </div>
         <div class="card">
           <h3>Aviso de conflitos ao abrir</h3>
-          <p>Detecta automaticamente se programas como iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion ou NGENUITY estão rodando e avisa antes que briguem pelos LEDs.</p>
+          <p>Detecta automaticamente se programas como iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, Razer Synapse, G HUB ou NGENUITY estão rodando e avisa antes que briguem pelos LEDs.</p>
         </div>
         <div class="card">
           <h3>Uso como usuário comum</h3>
@@ -382,59 +442,59 @@
 
     <section id="efeitos">
       <h2>15 efeitos de iluminação</h2>
-      <p style="color:var(--muted); margin-top:0;">Controle cor, brilho e velocidade em tempo real com os 15 efeitos integrados:</p>
+      <p style="color:var(--muted); margin-top:0;">Controle cor, brilho e velocidade em tempo real com os 15 efeitos integrados. Passe o mouse ou toque em um nome para ver uma demonstração:</p>
       <div class="effects-list">
-        <span class="pill">Cor fixa</span>
-        <span class="pill">Respiração</span>
-        <span class="pill">Noite estrelada</span>
-        <span class="pill">Apagado</span>
-        <span class="pill">Ciclo suave</span>
-        <span class="pill">Onda arco-íris</span>
-        <span class="pill">Aurora</span>
-        <span class="pill">Cometa</span>
-        <span class="pill">Visor</span>
-        <span class="pill">Tempestade</span>
-        <span class="pill">Chuva</span>
-        <span class="pill">Brasa</span>
-        <span class="pill">Batimento</span>
-        <span class="pill">Gradiente fixo</span>
-        <span class="pill">Modo Cinema</span>
+        <button type="button" class="pill" data-effect="0" aria-expanded="false">Cor fixa</button>
+        <button type="button" class="pill" data-effect="1" aria-expanded="false">Respiração</button>
+        <button type="button" class="pill" data-effect="2" aria-expanded="false">Noite estrelada</button>
+        <button type="button" class="pill" data-effect="3" aria-expanded="false">Apagado</button>
+        <button type="button" class="pill" data-effect="4" aria-expanded="false">Ciclo suave</button>
+        <button type="button" class="pill" data-effect="5" aria-expanded="false">Onda arco-íris</button>
+        <button type="button" class="pill" data-effect="6" aria-expanded="false">Aurora</button>
+        <button type="button" class="pill" data-effect="7" aria-expanded="false">Cometa</button>
+        <button type="button" class="pill" data-effect="8" aria-expanded="false">Visor</button>
+        <button type="button" class="pill" data-effect="9" aria-expanded="false">Tempestade</button>
+        <button type="button" class="pill" data-effect="10" aria-expanded="false">Chuva</button>
+        <button type="button" class="pill" data-effect="11" aria-expanded="false">Brasa</button>
+        <button type="button" class="pill" data-effect="12" aria-expanded="false">Batimento</button>
+        <button type="button" class="pill" data-effect="13" aria-expanded="false">Gradiente fixo</button>
+        <button type="button" class="pill" data-effect="14" aria-expanded="false">Modo Cinema</button>
       </div>
     </section>
 
     <section id="download">
-      <h2>Download (v10.1.2)</h2>
+      <h2>Download (v10.1.3)</h2>
       <div class="grid">
         <div class="card">
           <h3>Instalador (recomendado)</h3>
-          <p><strong>Arquivo:</strong> <code>NetoRGB-Setup-10.1.2-x64.exe</code></p>
-          <p style="margin-top:8px;">Cria atalhos no Windows e permite ativar o controle da <strong>memória RAM RGB</strong> direto na instalação (instala o driver PawnIO e cria a tarefa do Windows automaticamente).</p>
+          <p><strong>Arquivo:</strong> <code>NetoRGB-Setup-10.1.3-x64.exe</code></p>
+          <p style="margin-top:8px;">Cria atalhos no Windows. Para controlar a <strong>memória RAM RGB</strong>, marque a opção <strong>RAM e placas-mãe antigas (avançado)</strong> durante a instalação. Ela vem desmarcada e instala o driver PawnIO.</p>
           <div class="hash">
-            <div class="hash-label">SHA-256 · 16,6 MB</div>
+            <div class="hash-label">SHA-256 · 16,7 MB</div>
             <div class="hash-row">
-              <code>57cf3f0c161afb952d36048885dceaab1f3d04613be581b308ae76e88fcf0663</code>
-              <button class="copy-btn" type="button" data-copy="57cf3f0c161afb952d36048885dceaab1f3d04613be581b308ae76e88fcf0663">Copiar</button>
+              <code>da230da8c13dd20cbed23b30e4a3fd3efb4f5275ec3e85b18d018cc8ccc13148</code>
+              <button class="copy-btn" type="button" data-copy="da230da8c13dd20cbed23b30e4a3fd3efb4f5275ec3e85b18d018cc8ccc13148">Copiar</button>
             </div>
           </div>
-          <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.2/NetoRGB-Setup-10.1.2-x64.exe">Baixar instalador</a>
+          <a class="btn btn-primary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.3/NetoRGB-Setup-10.1.3-x64.exe">Baixar instalador</a>
         </div>
         <div class="card">
           <h3>Versão Portátil (.zip)</h3>
-          <p><strong>Arquivo:</strong> <code>NetoRGB-10.1.2-Portatil-x64.zip</code></p>
+          <p><strong>Arquivo:</strong> <code>NetoRGB-10.1.3-Portatil-x64.zip</code></p>
           <p style="margin-top:8px;">Baixe pela página oficial de Releases, confira o SHA-256, desbloqueie o ZIP em Propriedades se o Windows bloquear, extraia para uma pasta comum e abra <code>NetoRGB9.exe</code>. Não ativa a memória RAM RGB sozinha.</p>
           <div class="hash">
             <div class="hash-label">SHA-256 · 21,5 MB</div>
             <div class="hash-row">
-              <code>224369d7dcc14cb51936f47f517ec80f50a52abb91a3dc2c02a3c2f1fe2238dd</code>
-              <button class="copy-btn" type="button" data-copy="224369d7dcc14cb51936f47f517ec80f50a52abb91a3dc2c02a3c2f1fe2238dd">Copiar</button>
+              <code>910896c70447f674546e149574686c013bd69725e871b40c133f1494dc98ac84</code>
+              <button class="copy-btn" type="button" data-copy="910896c70447f674546e149574686c013bd69725e871b40c133f1494dc98ac84">Copiar</button>
             </div>
           </div>
-          <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.2/NetoRGB-10.1.2-Portatil-x64.zip">Baixar versão portátil</a>
+          <a class="btn btn-secondary" href="https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.3/NetoRGB-10.1.3-Portatil-x64.zip">Baixar versão portátil</a>
         </div>
       </div>
       <div class="notice">
-        <strong>Sobre o aviso do Windows (SmartScreen e Smart App Control):</strong> baixe o NetoRGB apenas pela página oficial de <a href="https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.1.2">Releases no GitHub</a> e confira o código <strong>SHA-256</strong> antes de executar. Como o aplicativo é grátis, independente e não possui certificado digital pago, o Windows pode exibir "O Windows protegeu o computador" — após confirmar a origem oficial e o SHA-256, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>. Em PCs com <strong>Smart App Control</strong> ligado no modo de imposição (Windows 11), aplicativos sem certificado pago podem ser bloqueados pelo Windows.<br><br>
-        <strong>Conferir integridade (SHA-256) no PowerShell:</strong> <code>Get-FileHash .\NetoRGB-Setup-10.1.2-x64.exe -Algorithm SHA256</code> e compare com o código acima (ou com o <code>SHA256SUMS.txt</code> da <a href="https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.1.2">página da versão</a>).
+        <strong>Sobre o aviso do Windows (SmartScreen e Smart App Control):</strong> baixe o NetoRGB apenas pela página oficial de <a href="https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.1.3">Releases no GitHub</a> e confira o código <strong>SHA-256</strong> antes de executar. Como o aplicativo é grátis, independente e não possui certificado digital pago, o Windows pode exibir "O Windows protegeu o computador" — após confirmar a origem oficial e o SHA-256, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>. Em PCs com <strong>Smart App Control</strong> ligado no modo de imposição (Windows 11), aplicativos sem certificado pago podem ser bloqueados pelo Windows.<br><br>
+        <strong>Conferir integridade (SHA-256) no PowerShell:</strong> <code>Get-FileHash .\NetoRGB-Setup-10.1.3-x64.exe -Algorithm SHA256</code> e compare com o código acima (ou com o <code>SHA256SUMS.txt</code> da <a href="https://github.com/NetoAppsBR/NetoRGB/releases/tag/v10.1.3">página da versão</a>).
       </div>
     </section>
 
@@ -451,11 +511,17 @@
       <h2>Dúvidas comuns</h2>
       <details>
         <summary>Como funciona o controle da memória RAM RGB?</summary>
-        <p>O NetoRGB roda como usuário comum para controlar dispositivos USB. Para a memória RAM RGB, o instalador e a ativação opcional pelo aplicativo pedem autorização de administrador (UAC) para instalar o driver oficial <strong>PawnIO</strong> e criar a tarefa do Windows que permite o acesso ao barramento SMBus/I2C. A versão portátil (.zip) não ativa a RAM sozinha.</p>
+        <p>O NetoRGB roda como usuário comum para controlar dispositivos USB. Para a memória RAM RGB, o instalador e a ativação opcional pelo aplicativo pedem autorização de administrador (UAC) para instalar o driver oficial <strong>PawnIO</strong> e criar a tarefa do Windows que permite o acesso ao barramento SMBus/I2C. No instalador, a opção se chama <strong>"RAM e placas-mãe antigas (avançado) — instala o driver PawnIO"</strong> e vem desmarcada. A versão portátil (.zip) não ativa a RAM sozinha.</p>
+        <p>Se você já usava a RAM e atualizar sem marcar essa opção, ela fica pausada. Para religar, clique em <strong>Ativar memória RGB</strong> na tela principal.</p>
+      </details>
+      <details id="ddr5">
+        <summary>O que muda em memória DDR5?</summary>
+        <p>Com a RAM RGB ativada em DDR5, o OpenRGB continua em segundo plano depois que você fecha o NetoRGB. É de propósito: evita travamentos em uma nova detecção. Se ele for encerrado, a RAM só volta a ser controlada depois de desligar o PC por completo (segure Shift ao clicar em Desligar) e ligar de novo. Os outros aparelhos continuam funcionando.</p>
+        <p>Ainda não consegui testar em um PC com DDR5. Se você usa DDR5, conte como foi em <a href="https://github.com/NetoAppsBR/NetoRGB/issues/new/choose">Relatar problema</a>, mesmo que tenha dado tudo certo.</p>
       </details>
       <details>
         <summary>O NetoRGB acessa a internet?</summary>
-        <p>O controle dos LEDs funciona 100% offline. O NetoRGB só acessa a internet em três casos opcionais: (1) <strong>Atualizador integrado</strong>, que pergunta uma única vez se você quer checar atualizações 1x/dia (pode desligar em Configurações), valida assinatura RSA-3072 e só baixa do GitHub após sua confirmação; (2) <strong>Controle por voz com Alexa</strong> (desligado por padrão), via serviço externo <strong>Sinric Pro</strong> com chaves salvas criptografadas só no seu PC (Windows DPAPI); e (3) <strong>Memória RAM RGB</strong>, quando você opta por baixar o driver oficial <strong>PawnIO</strong> (driver de kernel opcional, verificado por SHA-256).</p>
+        <p>O controle dos LEDs funciona 100% offline. O NetoRGB só acessa a internet em três casos: (1) <strong>Atualizador integrado</strong>, que já vem ligado e verifica 1 vez por dia se há versão nova. Para desligar: Configurações › Opções avançadas e diagnóstico › Verificar atualizações 1x por dia. Ele valida a assinatura RSA-3072, e nada é baixado ou instalado sem a sua confirmação; (2) <strong>Controle por voz com Alexa</strong> (desligado por padrão), via serviço externo <strong>Sinric Pro</strong> com chaves salvas criptografadas só no seu PC (Windows DPAPI); e (3) <strong>Memória RAM RGB</strong>, quando você opta por baixar o driver oficial <strong>PawnIO</strong> (driver de kernel opcional, verificado por SHA-256).</p>
       </details>
       <details id="alexa">
         <summary>Como configurar o controle por voz com a Alexa?</summary>
@@ -464,7 +530,7 @@
           <li>Crie uma conta grátis em <a href="https://sinric.pro" rel="noopener">sinric.pro</a>.</li>
           <li>No painel do Sinric Pro, em <strong>Devices</strong>, adicione um dispositivo do tipo <strong>Smart Light Bulb</strong> (lâmpada inteligente) com o nome <strong>NetoRGB</strong>. Copie o <strong>DeviceId</strong> dele.</li>
           <li>Em <strong>Credentials</strong>, copie o <strong>AppKey</strong> e o <strong>AppSecret</strong>.</li>
-          <li>No NetoRGB, abra <strong>Configurações</strong>, ative o interruptor <strong>"Ativar controle por voz (Alexa)"</strong>, clique em <strong>"Configurar Alexa…"</strong>, cole as três chaves, clique em <strong>Testar conexão</strong> e depois em <strong>Salvar</strong>.</li>
+          <li>No NetoRGB, abra <strong>Configurações</strong>, ative o interruptor <strong>"Controle por voz (Alexa)"</strong>, clique em <strong>"Configurar…"</strong>, cole as três chaves, clique em <strong>Testar conexão</strong> e depois em <strong>Salvar</strong>.</li>
           <li>No app da Alexa, ative a skill <strong>Sinric Pro</strong>, entre com a mesma conta e peça para descobrir dispositivos. Pronto: "Alexa, ligar NetoRGB", "Alexa, mudar NetoRGB para azul", "Alexa, definir NetoRGB para 50 por cento".</li>
         </ol>
         <p>As chaves ficam criptografadas pelo Windows (DPAPI) só no seu PC e nunca são exibidas de novo. Nunca compartilhe AppKey, AppSecret ou DeviceId com ninguém, nem em Issues do GitHub.</p>
@@ -475,7 +541,7 @@
       </details>
       <details>
         <summary>Meus LEDs estão piscando ou voltando para outra cor</summary>
-        <p>Feche outros programas de RGB (iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, NGENUITY, etc.). O NetoRGB já avisa ao abrir se encontrar algum deles rodando.</p>
+        <p>Feche outros programas de RGB (iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, Razer Synapse, G HUB, NGENUITY, etc.). O NetoRGB já avisa ao abrir se encontrar algum deles rodando. Se só a memória RAM parar, feche também HWiNFO, AIDA64, FanControl e CPU-Z.</p>
       </details>
       <details>
         <summary>Como desinstalar completamente?</summary>
@@ -550,6 +616,428 @@
           feedback(btn, fallbackCopy(text));
         }
       });
+    })();
+  </script>
+  <div id="effect-preview" class="effect-preview" role="tooltip" hidden>
+    <canvas id="effect-canvas" width="276" height="108" aria-hidden="true"></canvas>
+    <div id="effect-preview-name" class="effect-preview-name"></div>
+    <p id="effect-preview-desc" class="effect-preview-desc"></p>
+  </div>
+  <script>
+    (function () {
+      var EFFECTS = [
+        { name: 'Cor fixa', base: [0, 80, 255], desc: 'A mesma cor em tudo, sem movimento.', animated: false },
+        { name: 'Respiração', base: [0, 80, 255], desc: 'A cor acende e apaga devagar.', animated: true },
+        { name: 'Noite estrelada', base: [140, 60, 255], desc: 'Cada LED pisca de leve, como estrelas.', animated: true },
+        { name: 'Apagado', base: [0, 0, 0], desc: 'LEDs desligados.', animated: false },
+        { name: 'Ciclo suave', base: [0, 80, 255], desc: 'Passa por todas as cores, aos poucos.', animated: true },
+        { name: 'Onda arco-íris', base: [0, 80, 255], desc: 'As cores do arco-íris correm pelo aparelho.', animated: true },
+        { name: 'Aurora', base: [0, 80, 255], desc: 'Verde, azul e roxo em ondas lentas.', animated: true },
+        { name: 'Cometa', base: [0, 190, 255], desc: 'Um ponto de luz passa deixando um rastro.', animated: true },
+        { name: 'Visor', base: [255, 40, 70], desc: 'Uma luz vai e volta de um lado ao outro.', animated: true },
+        { name: 'Tempestade', base: [0, 80, 255], desc: 'Azul escuro com clarões rápidos.', animated: true },
+        { name: 'Chuva', base: [0, 190, 255], desc: 'Gotas de luz caem pelas teclas.', animated: true },
+        { name: 'Brasa', base: [255, 100, 10], desc: 'Laranja e vermelho, como carvão aceso.', animated: true },
+        { name: 'Batimento', base: [255, 40, 70], desc: 'Duas batidas e uma pausa, como um coração.', animated: true },
+        { name: 'Gradiente fixo', base: [0, 80, 255], desc: 'Duas cores misturadas, sem movimento.', animated: false },
+        { name: 'Modo Cinema', base: [255, 176, 92], desc: 'Luz quente e fraca, para ver filmes.', animated: false }
+      ];
+
+      var COLS = 16;
+      var ROWS = 6;
+      var SPEED = 50;
+      var CANVAS_W = 276;
+      var CANVAS_H = 108;
+
+      var preview = document.getElementById('effect-preview');
+      var canvas = document.getElementById('effect-canvas');
+      var nameEl = document.getElementById('effect-preview-name');
+      var descEl = document.getElementById('effect-preview-desc');
+      var pills = document.querySelectorAll('#efeitos .pill[data-effect]');
+      if (!preview || !canvas || !pills.length) return;
+
+      var ctx = canvas.getContext('2d');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      var activeBtn = null;
+      var activeMode = -1;
+      var pinned = false;
+      var rafId = 0;
+      var startMs = 0;
+      var lastFrameMs = 0;
+      var dprSetup = 0;
+
+      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+      function toByte(v) {
+        var n = Math.round(clamp01(v) * 255);
+        return n < 0 ? 0 : (n > 255 ? 255 : n);
+      }
+      function srgbToLinear(c) {
+        return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      }
+      function linearToSrgb(c) {
+        c = clamp01(c);
+        return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+      }
+      function cbrt(x) {
+        return x < 0 ? -Math.pow(-x, 1 / 3) : Math.pow(x, 1 / 3);
+      }
+      function rgbToOkLab(c) {
+        var r = srgbToLinear(c[0] / 255);
+        var g = srgbToLinear(c[1] / 255);
+        var b = srgbToLinear(c[2] / 255);
+        var l = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+        var m = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+        var s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+        return [
+          0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+          1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+          0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+        ];
+      }
+      function okLabToRgb(L, a, b) {
+        var l = L + 0.3963377774 * a + 0.2158037573 * b;
+        var m = L - 0.1055613458 * a - 0.0638541728 * b;
+        var s = L - 0.0894841775 * a - 1.2914855480 * b;
+        var l3 = l * l * l;
+        var m3 = m * m * m;
+        var s3 = s * s * s;
+        var r = 4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3;
+        var g = -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3;
+        var bl = -0.0041960863 * l3 - 0.7034186147 * m3 + 1.7076147010 * s3;
+        return [toByte(linearToSrgb(r)), toByte(linearToSrgb(g)), toByte(linearToSrgb(bl))];
+      }
+      function lerpOkLab(c1, c2, t) {
+        t = clamp01(t);
+        var o1 = rgbToOkLab(c1);
+        var o2 = rgbToOkLab(c2);
+        return okLabToRgb(o1[0] + (o2[0] - o1[0]) * t, o1[1] + (o2[1] - o1[1]) * t, o1[2] + (o2[2] - o1[2]) * t);
+      }
+      function hsvToRgb(h, s, v) {
+        h = h - Math.floor(h);
+        var r = v, g = v, b = v;
+        if (s > 0) {
+          var hh = h * 6;
+          var i = Math.floor(hh) % 6;
+          var f = hh - Math.floor(hh);
+          var p = v * (1 - s);
+          var q = v * (1 - s * f);
+          var t = v * (1 - s * (1 - f));
+          if (i === 0) { r = v; g = t; b = p; }
+          else if (i === 1) { r = q; g = v; b = p; }
+          else if (i === 2) { r = p; g = v; b = t; }
+          else if (i === 3) { r = p; g = q; b = v; }
+          else if (i === 4) { r = t; g = p; b = v; }
+          else { r = v; g = p; b = q; }
+        }
+        return [toByte(r), toByte(g), toByte(b)];
+      }
+      function scaleColor(c, scale) {
+        scale = clamp01(scale);
+        return [Math.round(c[0] * scale), Math.round(c[1] * scale), Math.round(c[2] * scale)];
+      }
+      function hash01(seed) {
+        var x = seed >>> 0;
+        x = (x ^ (x >>> 16)) >>> 0;
+        x = Math.imul(x, 0x7feb352d) >>> 0;
+        x = (x ^ (x >>> 15)) >>> 0;
+        x = Math.imul(x, 0x846ca68b) >>> 0;
+        x = (x ^ (x >>> 16)) >>> 0;
+        return (x & 0x00ffffff) / 16777215;
+      }
+      function complementaryAccent(c) {
+        if (c[0] === c[1] && c[1] === c[2]) return [0, 180, 255];
+        return [
+          ((c[2] * 3 + 120) / 4) | 0,
+          ((c[0] * 2 + c[1] * 2) / 4) | 0,
+          ((c[1] * 2 + 255) / 3) | 0
+        ];
+      }
+
+      function evalKey(mode, baseCol, timeSec, col, row) {
+        if (mode === 3) return [24, 29, 44];
+        var sp = 0.35 + (SPEED / 100) * 1.65;
+        var t = timeSec * sp;
+        var index = row * COLS + col;
+        var u = col / (COLS - 1);
+
+        if (mode === 0) return baseCol;
+        if (mode === 1) {
+          var w = 0.52 + 0.48 * Math.cos(t * Math.PI * 0.65);
+          return scaleColor(baseCol, w);
+        }
+        if (mode === 2) {
+          var period = 2.6 + hash01(index * 73 + 17) * 3.4;
+          var phase = hash01(index * 131 + 41) * period;
+          var local = (t + phase) % period;
+          if (local < 1.05) {
+            var dip = Math.sin((local / 1.05) * Math.PI);
+            return scaleColor(baseCol, 1 - 0.92 * dip);
+          }
+          if (local > period - 0.45) {
+            var sparkle = Math.sin(((local - (period - 0.45)) / 0.45) * Math.PI);
+            return lerpOkLab(baseCol, [255, 255, 255], 0.18 * sparkle);
+          }
+          return baseCol;
+        }
+        if (mode === 4) {
+          return hsvToRgb((t * 0.09) % 1, 0.92, 1);
+        }
+        if (mode === 5) {
+          return hsvToRgb(((u * 0.85 - t * 0.22) % 1) + 1, 0.92, 1);
+        }
+        if (mode === 6) {
+          var w1 = 0.5 + 0.5 * Math.sin(u * 4.2 + t * 0.7);
+          var w2 = 0.5 + 0.5 * Math.cos(u * 2.8 - t * 0.45 + 1.3);
+          var mix = lerpOkLab(lerpOkLab([0, 220, 200], [0, 95, 255], w1), [148, 70, 255], w2 * 0.65);
+          return scaleColor(mix, 0.65 + 0.35 * w1);
+        }
+        if (mode === 7) {
+          var head = (t * 0.45) % 1;
+          var dist = head - u;
+          if (dist < 0) dist += 1;
+          var tail = dist < 0.32 ? Math.pow(1 - dist / 0.32, 2.2) : 0;
+          return scaleColor(lerpOkLab(baseCol, [255, 255, 255], tail * 0.35), 0.06 + 0.94 * tail);
+        }
+        if (mode === 8) {
+          var pos = 0.5 + 0.5 * Math.sin(t * 1.6);
+          var dv = Math.abs(u - pos);
+          var glow = dv < 0.22 ? Math.pow(1 - dv / 0.22, 2) : 0;
+          return scaleColor(baseCol, 0.05 + 0.95 * glow);
+        }
+        if (mode === 9) {
+          var baseDim = 0.14 + 0.06 * Math.sin(t * 0.8 + u * 3);
+          var bucket = Math.floor(t);
+          var chance = hash01(bucket * 97 + 13);
+          var center = hash01(bucket * 53 + 29);
+          var frac = t - bucket;
+          var flash = 0;
+          if (chance > 0.2 && frac < 0.35 && Math.abs(u - center) < 0.22) {
+            flash = Math.sin((frac / 0.35) * Math.PI) * 0.45;
+          }
+          var bolt = lerpOkLab([14, 38, 96], [205, 240, 255], flash);
+          return scaleColor(bolt, clamp01(Math.max(0.42, baseDim * 2.4) + flash));
+        }
+        if (mode === 10) {
+          var colSpeed = 0.8 + hash01(col * 41 + 7) * 0.8;
+          var dropPos = (t * colSpeed * 2.2 + hash01(col * 89 + 3) * 8) % 8;
+          var dr = dropPos - row;
+          if (dr < 0) dr += 8;
+          var drop = dr < 2.2 ? Math.pow(1 - dr / 2.2, 2) : 0;
+          return scaleColor(lerpOkLab(baseCol, [180, 235, 255], drop * 0.35), 0.08 + 0.92 * drop);
+        }
+        if (mode === 11) {
+          var n1 = 0.5 + 0.5 * Math.sin(t * 2.1 + hash01(index * 19 + 5) * 6.28);
+          var n2 = 0.5 + 0.5 * Math.sin(t * 3.7 + hash01(index * 61 + 11) * 6.28);
+          var heat = clamp01(0.35 + 0.65 * (n1 * 0.6 + n2 * 0.4));
+          return scaleColor(lerpOkLab([180, 28, 4], [255, 155, 20], heat), 0.45 + 0.55 * heat);
+        }
+        if (mode === 12) {
+          var cyc = (t * 0.75) % 1;
+          var beat = 0.18;
+          if (cyc < 0.14) beat = 0.18 + 0.82 * Math.sin((cyc / 0.14) * Math.PI);
+          else if (cyc >= 0.20 && cyc < 0.34) beat = 0.18 + 0.62 * Math.sin(((cyc - 0.20) / 0.14) * Math.PI);
+          return scaleColor(baseCol, beat);
+        }
+        if (mode === 13) {
+          return lerpOkLab(baseCol, complementaryAccent(baseCol), u);
+        }
+        if (mode === 14) {
+          return scaleColor([255, 176, 92], 0.42);
+        }
+        return baseCol;
+      }
+
+      function ensureCanvasScale() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (dpr === dprSetup) return;
+        dprSetup = dpr;
+        canvas.width = Math.round(CANVAS_W * dpr);
+        canvas.height = Math.round(CANVAS_H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function fillRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawFrame(timeSec) {
+        if (activeMode < 0) return;
+        ensureCanvasScale();
+        var eff = EFFECTS[activeMode];
+        ctx.fillStyle = '#090b11';
+        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+        var padX = 7;
+        var padY = 6;
+        var gapX = 2;
+        var gapY = 2.5;
+        var keyW = 14.5;
+        var keyH = 14;
+
+        for (var row = 0; row < ROWS; row++) {
+          var y = padY + row * (keyH + gapY);
+          for (var col = 0; col < COLS; col++) {
+            var x = padX + col * (keyW + gapX);
+            var rgb = evalKey(activeMode, eff.base, timeSec, col, row);
+            ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+            fillRoundedRect(x, y, keyW, keyH, 2.5);
+            if (activeMode === 3) {
+              ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function stopLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+
+      function tick(now) {
+        if (activeMode < 0 || preview.hidden) {
+          rafId = 0;
+          return;
+        }
+        if (now - lastFrameMs >= 33) {
+          lastFrameMs = now;
+          drawFrame((now - startMs) / 1000);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function positionPreview() {
+        if (!activeBtn || preview.hidden) return;
+        var rect = activeBtn.getBoundingClientRect();
+        var vw = document.documentElement.clientWidth;
+        var vh = window.innerHeight;
+        var margin = 8;
+        var gap = 10;
+        var pw = preview.offsetWidth;
+        var ph = preview.offsetHeight;
+        var header = document.querySelector('header');
+        var topLimit = margin;
+        if (header) {
+          var hs = window.getComputedStyle(header);
+          if (hs.position === 'sticky' || hs.position === 'fixed') {
+            topLimit = Math.max(margin, header.getBoundingClientRect().bottom + 6);
+          }
+        }
+
+        var left = rect.left + rect.width / 2 - pw / 2;
+        left = Math.max(margin, Math.min(left, vw - pw - margin));
+
+        var top;
+        if (rect.top - ph - gap >= topLimit) {
+          top = rect.top - ph - gap;
+        } else if (rect.bottom + gap + ph <= vh - margin) {
+          top = rect.bottom + gap;
+        } else {
+          top = Math.max(margin, Math.min(rect.bottom + gap, vh - ph - margin));
+        }
+
+        preview.style.left = Math.round(left) + 'px';
+        preview.style.top = Math.round(top) + 'px';
+      }
+
+      function closePreview() {
+        stopLoop();
+        if (activeBtn) {
+          activeBtn.setAttribute('aria-expanded', 'false');
+          activeBtn.removeAttribute('aria-describedby');
+        }
+        activeBtn = null;
+        activeMode = -1;
+        pinned = false;
+        preview.hidden = true;
+      }
+
+      function openPreview(btn, shouldPin) {
+        var mode = parseInt(btn.getAttribute('data-effect'), 10);
+        if (isNaN(mode) || !EFFECTS[mode]) return;
+        if (activeBtn && activeBtn !== btn) {
+          activeBtn.setAttribute('aria-expanded', 'false');
+          activeBtn.removeAttribute('aria-describedby');
+        }
+        activeBtn = btn;
+        activeMode = mode;
+        pinned = !!shouldPin;
+        btn.setAttribute('aria-expanded', 'true');
+        btn.setAttribute('aria-describedby', 'effect-preview');
+
+        var eff = EFFECTS[mode];
+        nameEl.textContent = eff.name;
+        descEl.textContent = eff.desc;
+        preview.hidden = false;
+        positionPreview();
+
+        stopLoop();
+        var reduced = reduceMotion && reduceMotion.matches;
+        if (reduced || !eff.animated) {
+          drawFrame(mode === 12 ? 0.08 : 1.15);
+        } else {
+          startMs = performance.now();
+          lastFrameMs = 0;
+          drawFrame(0);
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      for (var i = 0; i < pills.length; i++) {
+        (function (btn) {
+          btn.addEventListener('pointerenter', function (ev) {
+            if (ev.pointerType === 'touch') return;
+            if (!pinned || activeBtn !== btn) openPreview(btn, false);
+          });
+          btn.addEventListener('pointerleave', function (ev) {
+            if (ev.pointerType === 'touch') return;
+            if (!pinned && activeBtn === btn) closePreview();
+          });
+          btn.addEventListener('focus', function () {
+            if (!pinned || activeBtn !== btn) openPreview(btn, false);
+          });
+          btn.addEventListener('blur', function () {
+            if (!pinned && activeBtn === btn) closePreview();
+          });
+          btn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            if (pinned && activeBtn === btn) {
+              closePreview();
+            } else {
+              openPreview(btn, true);
+            }
+          });
+        })(pills[i]);
+      }
+
+      document.addEventListener('click', function (ev) {
+        if (preview.hidden) return;
+        if (ev.target.closest('#efeitos .pill[data-effect]')) return;
+        closePreview();
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && !preview.hidden) {
+          closePreview();
+        }
+      });
+
+      window.addEventListener('scroll', positionPreview, { passive: true });
+      window.addEventListener('resize', positionPreview, { passive: true });
     })();
   </script>
 </body>

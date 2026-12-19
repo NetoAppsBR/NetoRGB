@@ -1,18 +1,18 @@
 {
-    "version":  "10.1.2",
-    "releaseDate":  "2026-12-17",
+    "version":  "10.1.3",
+    "releaseDate":  "2026-12-19",
     "notes":  {
-                  "pt":  "Versão 10.1.2: nova chavinha de Aplicação automática direto na tela principal, Configurações redesenhadas em 2 cards com Opções avançadas, modo Unificado e restauração de perfil sempre ativos.",
-                  "en":  "Version 10.1.2: new Auto-apply toggle right on the main window, streamlined 2-card Settings with Advanced options, and Unified mode plus profile restore always enabled."
+                  "pt":  "Versão 10.1.3: automações por programa e horário, ajustes para memória DDR5, tela mais simples e correções na RAM.",
+                  "en":  "Version 10.1.3: automations by app and schedule, DDR5 memory adjustments, simpler main window, and RAM fixes."
               },
     "installer":  {
-                      "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.2/NetoRGB-Setup-10.1.2-x64.exe",
-                      "sha256":  "57cf3f0c161afb952d36048885dceaab1f3d04613be581b308ae76e88fcf0663",
-                      "size":  16637501
+                      "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.3/NetoRGB-Setup-10.1.3-x64.exe",
+                      "sha256":  "da230da8c13dd20cbed23b30e4a3fd3efb4f5275ec3e85b18d018cc8ccc13148",
+                      "size":  16657722
                   },
     "portable":  {
-                     "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.2/NetoRGB-10.1.2-Portatil-x64.zip",
-                     "sha256":  "224369d7dcc14cb51936f47f517ec80f50a52abb91a3dc2c02a3c2f1fe2238dd",
-                     "size":  21469817
+                     "url":  "https://github.com/NetoAppsBR/NetoRGB/releases/download/v10.1.3/NetoRGB-10.1.3-Portatil-x64.zip",
+                     "sha256":  "910896c70447f674546e149574686c013bd69725e871b40c133f1494dc98ac84",
+                     "size":  21495589
                  }
 }

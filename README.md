@@ -10,21 +10,21 @@
 [![Plataforma](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-gr%C3%A1tis_para_uso_pessoal-16a34a?style=for-the-badge)](LICENSE)
 
-[Baixar agora](#-download) • [Novidades](#-novidades-da-versão-1012) • [Recursos](#-recursos) • [Por que eu criei](#-por-que-eu-criei-o-netorgb) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Site](https://netoappsbr.github.io/NetoRGB/)
+[Baixar agora](#-download) • [Novidades](#-novidades-da-versão-1013) • [Recursos](#-recursos) • [Por que eu criei](#-por-que-eu-criei-o-netorgb) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Site](https://netoappsbr.github.io/NetoRGB/)
 
 <br><br>
-<img src="preview.png?v=2" alt="Tela do NetoRGB" width="850">
+<img src="preview.png?v=3" alt="Tela do NetoRGB" width="850">
 
 </div>
 
 ---
 
-## 🆕 Novidades da versão 10.1.2
+## 🆕 Novidades da versão 10.1.3
 
-- **Aplicação automática direto na tela principal:** agora você liga e desliga o modo ao vivo em um clique na barra inferior, com um interruptor dedicado. Quando ligado, aparece em barra única (`Aplicação automática (Ao vivo)`); quando desligado, libera o botão azul **Aplicar aos sincronizados** ao lado do interruptor.
-- **Configurações redesenhadas e mais limpas:** tela inicial enxuta com apenas 2 cards (**Aparência e Sistema** + **Alexa e Atualizações**) e interruptores modernos, além de uma sub-tela dedicada **Opções avançadas e diagnóstico** para hardware, modo seguro, logs, extensões e diagnóstico.
-- **Padrões simplificados:** modo de controle sempre **Unificado** (OpenRGB + Nativo) e restauração do último perfil **sempre automática ao abrir**.
-- **Atualização preservada:** quem atualiza de uma versão anterior mantém todos os perfis, configurações e a integração com a Alexa (quem usava outro modo de controle passa automaticamente para o Unificado).
+- **Automações:** o perfil muda sozinho quando você abre um programa ou jogo e volta ao anterior quando fecha. Também dá para apagar os LEDs ou aplicar um perfil em um horário. Fica em **Configurações › Automações**.
+- **Ajustes para memória DDR5:** com a RAM RGB ativada, o OpenRGB continua em segundo plano depois que você fecha o NetoRGB, para evitar travamentos em uma nova detecção.
+- **Tela mais simples:** escolher um perfil já aplica as cores, os efeitos extras ficam em uma grade com cores e o botão **Detectar dispositivos** aparece quando nada é encontrado.
+- **Alexa e correções:** novos nomes de perfil por voz, como "modo noite" e "modo jogo"; correções na memória RAM e no Modo seguro; a Iluminação Dinâmica do Windows 11 sozinha não abre mais o aviso de conflitos.
 
 ---
 
@@ -33,10 +33,11 @@
 - **Pronto para usar ao abrir:** já vem no modo **Unificado (OpenRGB + Nativo)** como padrão, com o **OpenRGB 1.1** portátil embutido iniciando automaticamente em segundo plano — seus dispositivos aparecem em poucos segundos, sem precisar ativar nada nas Configurações.
 - **15 efeitos de iluminação:** Cor fixa, Respiração, Noite estrelada, Apagado, Ciclo suave, Onda arco-íris, Aurora, Cometa, Visor, Tempestade, Chuva, Brasa, Batimento, Gradiente fixo e Modo Cinema.
 - **Perfis personalizáveis:** salve suas combinações favoritas — o último perfil utilizado é restaurado automaticamente sempre que o NetoRGB abre.
+- **Automações:** escolha um perfil para cada jogo ou programa e defina um horário para apagar os LEDs ou trocar de perfil.
 - **Controle por voz com Alexa (opcional):** integração via **Sinric Pro** (desligada por padrão) para ligar, desligar, mudar cor e brilho dos LEDs por voz. Suas chaves ficam criptografadas apenas no seu PC usando Windows DPAPI.
-- **Atualizador integrado (opcional):** verifique atualizações em **Configurações** (manualmente ou 1x por dia, com sua permissão). Cada atualização é validada com assinatura digital **RSA-3072** e hash **SHA-256**, e nada é baixado ou instalado sem sua confirmação.
+- **Atualizador integrado:** verifica 1 vez por dia se há versão nova (dá para desligar nas **Configurações**). Cada atualização é validada com assinatura digital **RSA-3072** e hash **SHA-256**, e nada é baixado ou instalado sem sua confirmação.
 - **Sincronizado ou individual:** aplique o mesmo visual em tudo de uma vez ou configure cada dispositivo separado na barra lateral.
-- **Aviso automático de conflitos:** ao abrir, o NetoRGB detecta e avisa se houver outros softwares RGB rodando (iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, NGENUITY, entre outros).
+- **Aviso automático de conflitos:** ao abrir, o NetoRGB detecta e avisa se houver outros softwares RGB rodando (iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, Razer Synapse, G HUB, NGENUITY, entre outros).
 - **Português e Inglês:** detecta automaticamente o idioma do Windows, com opção para trocar manualmente em **Configurações**.
 - **Atalho rápido na bandeja do Windows:** desligue ou restaure os LEDs com um clique perto do relógio.
 - **Uso como usuário comum:** o NetoRGB roda como usuário comum para controlar dispositivos USB; apenas o instalador e a ativação opcional do controle de memória RAM RGB (que instala o driver PawnIO e cria a tarefa do Windows) pedem autorização de administrador (UAC).
@@ -56,22 +57,22 @@ Baixe a versão mais recente na aba **[Releases](../../releases/latest)**:
 
 | Versão | Arquivo | Recomendado para |
 | :--- | :--- | :--- |
-| **Instalador (Windows 64-bit)** | `NetoRGB-Setup-10.1.2-x64.exe` | Quem quer instalar normalmente com atalho pronto e suporte opcional à memória RAM RGB |
-| **Portátil (ZIP)** | `NetoRGB-10.1.2-Portatil-x64.zip` | Quem prefere só extrair e abrir, sem instalar nada |
+| **Instalador (Windows 64-bit)** | `NetoRGB-Setup-10.1.3-x64.exe` | Quem quer instalar normalmente com atalho pronto e suporte opcional à memória RAM RGB |
+| **Portátil (ZIP)** | `NetoRGB-10.1.3-Portatil-x64.zip` | Quem prefere só extrair e abrir, sem instalar nada |
 
 ### Conferindo a integridade (SHA-256)
 Todo Release inclui o arquivo `SHA256SUMS.txt`. Para conferir o hash do arquivo baixado no PowerShell:
 
 ```powershell
-Get-FileHash .\NetoRGB-Setup-10.1.2-x64.exe -Algorithm SHA256
+Get-FileHash .\NetoRGB-Setup-10.1.3-x64.exe -Algorithm SHA256
 ```
 
-Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos da v10.1.2 são:
+Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos da v10.1.3 são:
 
 | Arquivo | SHA-256 |
 | :--- | :--- |
-| `NetoRGB-Setup-10.1.2-x64.exe` | `57cf3f0c161afb952d36048885dceaab1f3d04613be581b308ae76e88fcf0663` |
-| `NetoRGB-10.1.2-Portatil-x64.zip` | `224369d7dcc14cb51936f47f517ec80f50a52abb91a3dc2c02a3c2f1fe2238dd` |
+| `NetoRGB-Setup-10.1.3-x64.exe` | `da230da8c13dd20cbed23b30e4a3fd3efb4f5275ec3e85b18d018cc8ccc13148` |
+| `NetoRGB-10.1.3-Portatil-x64.zip` | `910896c70447f674546e149574686c013bd69725e871b40c133f1494dc98ac84` |
 
 > **Aviso do Windows (SmartScreen e Smart App Control):** baixe o NetoRGB apenas pela página oficial de **[Releases](../../releases/latest)** e confira o hash **SHA-256** antes de executar. Como o programa é grátis, independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"* — após confirmar que o arquivo veio da fonte oficial e que o SHA-256 bate, você pode clicar em **Mais informações** → **Executar assim mesmo**. Em PCs com o **Smart App Control** do Windows 11 ligado no modo de imposição, o Windows pode bloquear aplicativos sem certificado pago por completo.
 
@@ -79,13 +80,17 @@ Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos d
 
 ## 🚀 Como usar
 
+> **Antes de abrir, feche os outros programas de RGB.** Dois programas mandando cor ao mesmo tempo fazem os LEDs piscarem ou voltarem para outra cor. Feche iCUE, Armoury Crate, SignalRGB, MSI Center, RGB Fusion, Razer Synapse, G HUB, NGENUITY e parecidos. O NetoRGB avisa se encontrar algum aberto.
+>
+> **Usa memória RAM RGB?** HWiNFO, AIDA64, FanControl e CPU-Z também atrapalham. O NetoRGB pausa só a RAM e retoma quando você os fecha.
+
 ### Opção 1: Instalador (`.exe`)
-1. Baixe `NetoRGB-Setup-10.1.2-x64.exe` na aba **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB-Setup-10.1.3-x64.exe` na aba **[Releases](../../releases/latest)**.
 2. Execute o instalador e siga os passos na tela.
 3. Abra o **NetoRGB** pelo atalho criado e aguarde alguns segundos — o OpenRGB incluído inicia sozinho e detecta seus dispositivos automaticamente.
 
 ### Opção 2: Versão Portátil (`.zip`)
-1. Baixe `NetoRGB-10.1.2-Portatil-x64.zip` na página oficial de **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB-10.1.3-Portatil-x64.zip` na página oficial de **[Releases](../../releases/latest)**.
 2. Confira o hash **SHA-256** do arquivo baixado (comparando com a tabela acima ou com `SHA256SUMS.txt`).
 3. Se o Windows bloquear o arquivo baixado, clique com o botão direito no `.zip` → **Propriedades** → marque **Desbloquear** → **OK**.
 4. Extraia tudo para uma pasta comum (ex.: `Documentos` ou `Área de Trabalho`) e abra `NetoRGB9.exe` *(não abra de dentro do ZIP sem extrair antes)*.
@@ -97,8 +102,8 @@ Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos d
 <details>
 <summary><b>O NetoRGB acessa a internet?</b></summary>
 
-O controle dos seus LEDs funciona 100% offline. O NetoRGB só acessa a internet nestes três casos opcionais:
-1. **Atualizador integrado (opcional):** na primeira abertura, o programa pergunta se você quer verificar atualizações 1x por dia (pode desligar quando quiser em **Configurações**). Quando ativado ou clicado manualmente, consulta apenas `netoappsbr.github.io/NetoRGB`, valida a assinatura RSA-3072 e só baixa do GitHub após sua confirmação.
+O controle dos seus LEDs funciona 100% offline. O NetoRGB só acessa a internet nestes três casos:
+1. **Atualizador integrado (vem ligado):** verifica 1 vez por dia se há versão nova. Para desligar: **Configurações › Opções avançadas e diagnóstico › Verificar atualizações 1x por dia**. Consulta apenas `netoappsbr.github.io/NetoRGB`, valida a assinatura RSA-3072 e só baixa do GitHub após sua confirmação.
 2. **Controle por voz com Alexa (opcional, desligado por padrão):** se você ativar a Alexa em **Configurações**, o programa conecta ao serviço externo **Sinric Pro** (sujeito aos termos do Sinric Pro). Suas chaves ficam salvas criptografadas apenas no seu PC (Windows DPAPI).
 3. **Ativação da memória RAM RGB (opcional):** se você escolher ativar o suporte à RAM RGB, o instalador baixa o driver **PawnIO** diretamente do repositório oficial com verificação SHA-256.
 
@@ -110,9 +115,19 @@ O controle dos seus LEDs funciona 100% offline. O NetoRGB só acessa a internet 
 O NetoRGB roda como usuário comum para controlar dispositivos USB e placas-mãe com controlador ARGB via USB. Já o instalador e a ativação opcional do controle de memória RAM RGB (que instala o driver PawnIO e cria a tarefa do Windows) pedem autorização de administrador (UAC).
 
 Para controlar **memória RAM RGB**, o Windows exige acesso ao barramento interno `SMBus/I2C` da placa-mãe. Para isso existe o **PawnIO**, um driver de kernel assinado e de código aberto usado pelo OpenRGB para ler/escrever os LEDs da memória RAM com segurança. **Ele é 100% opcional**:
-- **Pelo instalador:** marque a opção **"Ativar controle da memória RAM RGB"** durante a instalação. O instalador baixa o PawnIO oficial (conferindo o SHA-256) e cria automaticamente uma tarefa do Windows para a RAM.
+- **Pelo instalador:** marque a opção **"RAM e placas-mãe antigas (avançado) — instala o driver PawnIO"** durante a instalação. Ela vem desmarcada. O instalador baixa o PawnIO oficial (conferindo o SHA-256) e cria automaticamente uma tarefa do Windows para a RAM.
 - **Depois de instalar:** você também pode ativar ou pausar o suporte à memória RAM RGB a qualquer momento direto pelo aplicativo.
+- **Ao atualizar:** se você já usava a RAM e não marcar essa opção, ela fica pausada. Para religar, clique em **Ativar memória RGB** na tela principal.
 - **Versão portátil (`.zip`):** a versão portátil não instala drivers nem ativa a memória RAM sozinha. Se você usa RAM RGB, prefira o instalador `.exe`.
+
+</details>
+
+<details>
+<summary><b>O que muda em memória DDR5?</b></summary>
+
+Com a RAM RGB ativada em DDR5, o OpenRGB continua em segundo plano depois que você fecha o NetoRGB. É de propósito: evita travamentos em uma nova detecção. Se ele for encerrado, a RAM só volta a ser controlada depois de desligar o PC por completo (segure Shift ao clicar em Desligar) e ligar de novo. Os outros aparelhos continuam funcionando.
+
+Ainda não consegui testar em um PC com DDR5. Se você usa DDR5, conte como foi em **[Relatar problema ou sugestão](../../issues/new/choose)**, mesmo que tenha dado tudo certo.
 
 </details>
 
@@ -124,7 +139,7 @@ Para controlar **memória RAM RGB**, o Windows exige acesso ao barramento intern
 1. Crie uma conta grátis em [sinric.pro](https://sinric.pro).
 2. No painel do Sinric Pro, em **Devices**, adicione um dispositivo do tipo **Smart Light Bulb** (lâmpada inteligente) com o nome **NetoRGB**. Copie o **DeviceId** dele.
 3. Em **Credentials**, copie o **AppKey** e o **AppSecret**.
-4. No NetoRGB, abra **Configurações**, ative o interruptor **"Ativar controle por voz (Alexa)"**, clique em **"Configurar Alexa…"**, cole as três chaves, clique em **Testar conexão** e depois em **Salvar**.
+4. No NetoRGB, abra **Configurações**, ative o interruptor **"Controle por voz (Alexa)"**, clique em **"Configurar…"**, cole as três chaves, clique em **Testar conexão** e depois em **Salvar**.
 5. No app da Alexa, ative a skill **Sinric Pro**, entre com a mesma conta e peça para descobrir dispositivos. Pronto: *"Alexa, ligar NetoRGB"*, *"Alexa, mudar NetoRGB para azul"*, *"Alexa, definir NetoRGB para 50 por cento"*.
 
 As chaves ficam criptografadas pelo Windows (DPAPI) só no seu PC e nunca são exibidas de novo. **Nunca compartilhe AppKey, AppSecret ou DeviceId**, nem em Issues aqui do GitHub.
@@ -143,7 +158,7 @@ Se você gosta de ajustar tudo em detalhe, o OpenRGB sozinho pode ser melhor par
 <details>
 <summary><b>Os LEDs estão piscando ou não obedecem às cores</b></summary>
 
-Outros programas de controle RGB (como **iCUE**, **Armoury Crate**, **SignalRGB**, **MSI Center**, **RGB Fusion**, **NGENUITY**, etc.) podem disputar o controle dos LEDs. O próprio NetoRGB já avisa ao abrir quando encontra algum deles rodando — feche-os antes de usar o NetoRGB.
+Outros programas de controle RGB (como **iCUE**, **Armoury Crate**, **SignalRGB**, **MSI Center**, **RGB Fusion**, **Razer Synapse**, **G HUB**, **NGENUITY**, etc.) podem disputar o controle dos LEDs. O próprio NetoRGB já avisa ao abrir quando encontra algum deles rodando — feche-os antes de usar o NetoRGB.
 
 </details>
 
