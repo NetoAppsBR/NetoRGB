@@ -10,7 +10,7 @@
 [![Platform](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
 [![License](https://img.shields.io/badge/license-free_for_personal_use-16a34a?style=for-the-badge)](LICENSE)
 
-[Download](#-download) • [What's new](#-whats-new-in-v1013) • [Features](#-features) • [Why I made it](#-why-i-made-netorgb) • [How to use](#-how-to-use) • [FAQ](#-faq) • [Website](https://netoappsbr.github.io/NetoRGB/)
+[Download](#-download) • [What's new](#-whats-new-in-v1020) • [Features](#-features) • [Why I made it](#-why-i-made-netorgb) • [How to use](#-how-to-use) • [FAQ](#-faq) • [Website](https://netoappsbr.github.io/NetoRGB/)
 
 <br><br>
 <img src="preview.png?v=3" alt="NetoRGB Screenshot" width="850">
@@ -19,19 +19,19 @@
 
 ---
 
-## 🆕 What's new in v10.1.3
+## 🆕 What's new in v10.2.0
 
-- **Automations:** your profile switches by itself when you open an app or game and goes back when you close it. You can also turn the LEDs off or apply a profile on a schedule. Find it in **Settings › Automations**.
-- **DDR5 memory adjustments:** with RGB RAM enabled, OpenRGB stays in the background after you close NetoRGB, to avoid freezes during a new detection.
-- **Simpler main window:** choosing a profile applies it right away, extra effects are in a color-coded grid, and a **Detect devices** button appears when nothing is found.
-- **Alexa and fixes:** new profile names by voice, such as "modo noite" (night) and "modo jogo" (game); fixes for RGB RAM and Safe mode; Windows 11 Dynamic Lighting on its own no longer opens the conflict warning.
+- **2nd color across compatible effects:** **Primary** and **2nd color** tabs with **Auto** or **Custom** mode, smooth OkLab transitions, and a **⇄ Swap** button. Existing profiles remain fully compatible.
+- **8 new effects (now 23 total):** **Split**, **Dual wave**, **Center ripple**, **Matrix**, **Fire**, **Alternating**, **Confetti**, and **Double scanner**. All of them also work smoothly on single-LED devices.
+- **Cleaner picker & larger grid:** both tabs share the color palette and `#HEX` field, and the extra effects grid (**•••**) is now 4×5 showing live dual-color dots.
+- **Synced across devices:** all effects stay visually consistent across keyboard, RAM, SSD, and fans.
 
 ---
 
 ## ✨ Features
 
 - **Ready out of the box:** defaults to **Unified (OpenRGB + Native)** mode with bundled **OpenRGB 1.1** starting automatically in the background — your devices appear in a few seconds with no extra setup.
-- **15 lighting effects:** Solid color, Breathing, Starry night, Off, Smooth cycle, Rainbow wave, Aurora, Comet, Visor, Storm, Rain, Ember, Heartbeat, Fixed gradient, and Cinema mode.
+- **23 lighting effects (with 2nd color support):** Solid color, Breathing, Starry night, Off, Smooth cycle, Rainbow wave, Aurora, Comet, Visor, Storm, Rain, Ember, Heartbeat, Fixed gradient, Cinema mode, Split, Dual wave, Center ripple, Matrix, Fire, Alternating, Confetti, and Double scanner.
 - **Profiles:** save your favorite lighting setups — your last used profile is automatically restored whenever NetoRGB opens.
 - **Automations:** pick a profile for each game or app, and set a time to turn the LEDs off or switch profiles.
 - **Alexa voice control (optional):** integration via **Sinric Pro** (disabled by default) to turn LEDs on/off and change colors or brightness by voice. Your credentials stay encrypted locally on your PC using Windows DPAPI.
@@ -57,22 +57,22 @@ Download the latest version from **[Releases](../../releases/latest)**:
 
 | Edition | File | Best for |
 | :--- | :--- | :--- |
-| **Installer (Windows 64-bit)** | `NetoRGB-Setup-10.1.3-x64.exe` | Standard installation with shortcuts and optional RGB RAM support |
-| **Portable (ZIP)** | `NetoRGB-10.1.3-Portatil-x64.zip` | Extract and run directly without installing |
+| **Installer (Windows 64-bit)** | `NetoRGB-Setup-10.2.0-x64.exe` | Standard installation with shortcuts and optional RGB RAM support |
+| **Portable (ZIP)** | `NetoRGB-10.2.0-Portatil-x64.zip` | Extract and run directly without installing |
 
 ### Verifying file integrity (SHA-256)
 Every Release includes `SHA256SUMS.txt`. To verify your download in PowerShell:
 
 ```powershell
-Get-FileHash .\NetoRGB-Setup-10.1.3-x64.exe -Algorithm SHA256
+Get-FileHash .\NetoRGB-Setup-10.2.0-x64.exe -Algorithm SHA256
 ```
 
-Compare the output hash with the value listed in `SHA256SUMS.txt`. The v10.1.3 hashes are:
+Compare the output hash with the value listed in `SHA256SUMS.txt`. The v10.2.0 hashes are:
 
 | File | SHA-256 |
 | :--- | :--- |
-| `NetoRGB-Setup-10.1.3-x64.exe` | `da230da8c13dd20cbed23b30e4a3fd3efb4f5275ec3e85b18d018cc8ccc13148` |
-| `NetoRGB-10.1.3-Portatil-x64.zip` | `910896c70447f674546e149574686c013bd69725e871b40c133f1494dc98ac84` |
+| `NetoRGB-Setup-10.2.0-x64.exe` | `82a22e1f80c12a2f3fc8d11d44e5fee374b702b416d9a4f588c14e20881eb2a6` |
+| `NetoRGB-10.2.0-Portatil-x64.zip` | `bc6bd1e3711b469adaa13f020fa564af2aeb5594f32fd5f0a8b0e85287f9be27` |
 
 > **Windows SmartScreen & Smart App Control notice:** download NetoRGB only from the official **[Releases](../../releases/latest)** page and verify the **SHA-256** hash before running. Because NetoRGB is a free independent app without a paid code-signing certificate, Windows may show *"Windows protected your PC"* — once you've confirmed the file came from the official Releases page and the SHA-256 matches, you can click **More info** → **Run anyway**. On Windows 11 PCs with **Smart App Control** enabled in Enforcement mode, Windows may block apps without a paid certificate completely.
 
@@ -85,12 +85,12 @@ Compare the output hash with the value listed in `SHA256SUMS.txt`. The v10.1.3 h
 > **Using RGB RAM?** HWiNFO, AIDA64, FanControl and CPU-Z also get in the way. NetoRGB pauses only the RAM and resumes when you close them.
 
 ### Option 1: Installer (`.exe`)
-1. Download `NetoRGB-Setup-10.1.3-x64.exe` from **[Releases](../../releases/latest)**.
+1. Download `NetoRGB-Setup-10.2.0-x64.exe` from **[Releases](../../releases/latest)**.
 2. Run the installer and follow the on-screen steps.
 3. Open **NetoRGB** from the Start Menu or Desktop shortcut and wait a few seconds — bundled OpenRGB starts automatically and detects your devices.
 
 ### Option 2: Portable (`.zip`)
-1. Download `NetoRGB-10.1.3-Portatil-x64.zip` from the official **[Releases](../../releases/latest)** page.
+1. Download `NetoRGB-10.2.0-Portatil-x64.zip` from the official **[Releases](../../releases/latest)** page.
 2. Verify the **SHA-256** hash of the downloaded file (against the table above or `SHA256SUMS.txt`).
 3. If Windows blocks the downloaded ZIP, right-click it → **Properties** → check **Unblock** → **OK**.
 4. Extract all files to a regular folder (e.g. `Documents` or `Desktop`) and open `NetoRGB9.exe` *(do not run it from inside the ZIP without extracting first)*.
@@ -149,7 +149,7 @@ Your keys are encrypted by Windows (DPAPI) on your PC only and are never shown a
 <details>
 <summary><b>Why not just use OpenRGB?</b></summary>
 
-OpenRGB is great, and it does most of the hardware talking under NetoRGB. The difference is how you use it: NetoRGB bundles OpenRGB 1.1 and starts it on its own in the background, with a simpler screen, 15 ready-made effects, profiles, optional Alexa voice control, a tray shortcut to turn LEDs off or restore them, and a warning when another RGB app is running.
+OpenRGB is great, and it does most of the hardware talking under NetoRGB. The difference is how you use it: NetoRGB bundles OpenRGB 1.1 and starts it on its own in the background, with a simpler screen, 23 ready-made effects with 2nd color support, profiles, optional Alexa voice control, a tray shortcut to turn LEDs off or restore them, and a warning when another RGB app is running.
 
 If you like to fine-tune everything, OpenRGB alone may suit you better. If you just want to open it and go, that is what NetoRGB is for.
 

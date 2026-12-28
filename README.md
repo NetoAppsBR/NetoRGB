@@ -10,7 +10,7 @@
 [![Plataforma](https://img.shields.io/badge/Windows-64--bit-0078D6?style=for-the-badge&logo=windows&logoColor=white)](../../releases/latest)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-gr%C3%A1tis_para_uso_pessoal-16a34a?style=for-the-badge)](LICENSE)
 
-[Baixar agora](#-download) • [Novidades](#-novidades-da-versão-1013) • [Recursos](#-recursos) • [Por que eu criei](#-por-que-eu-criei-o-netorgb) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Site](https://netoappsbr.github.io/NetoRGB/)
+[Baixar agora](#-download) • [Novidades](#-novidades-da-versão-1020) • [Recursos](#-recursos) • [Por que eu criei](#-por-que-eu-criei-o-netorgb) • [Como usar](#-como-usar) • [Dúvidas comuns](#-dúvidas-comuns) • [Site](https://netoappsbr.github.io/NetoRGB/)
 
 <br><br>
 <img src="preview.png?v=3" alt="Tela do NetoRGB" width="850">
@@ -19,19 +19,19 @@
 
 ---
 
-## 🆕 Novidades da versão 10.1.3
+## 🆕 Novidades da versão 10.2.0
 
-- **Automações:** o perfil muda sozinho quando você abre um programa ou jogo e volta ao anterior quando fecha. Também dá para apagar os LEDs ou aplicar um perfil em um horário. Fica em **Configurações › Automações**.
-- **Ajustes para memória DDR5:** com a RAM RGB ativada, o OpenRGB continua em segundo plano depois que você fecha o NetoRGB, para evitar travamentos em uma nova detecção.
-- **Tela mais simples:** escolher um perfil já aplica as cores, os efeitos extras ficam em uma grade com cores e o botão **Detectar dispositivos** aparece quando nada é encontrado.
-- **Alexa e correções:** novos nomes de perfil por voz, como "modo noite" e "modo jogo"; correções na memória RAM e no Modo seguro; a Iluminação Dinâmica do Windows 11 sozinha não abre mais o aviso de conflitos.
+- **2ª cor em todos os efeitos compatíveis:** abas **Principal** e **2ª cor** com modo **Automático** ou **Personalizado**, transição suave (OkLab) e botão **⇄ Inverter**. Perfis antigos continuam funcionando normalmente.
+- **8 novos efeitos (agora são 23 no total):** **Dividido**, **Onda dupla**, **Pulso central**, **Matrix**, **Chama**, **Alternado**, **Confete** e **Radar duplo**. Todos funcionam também em dispositivos de 1 LED.
+- **Seletor mais limpo e grade ampliada:** as duas abas compartilham a paleta de cores e o campo `#HEX`, e a grade de efeitos extras (**•••**) foi ampliada para 4×5 refletindo as duas cores ao vivo.
+- **Sincronia entre dispositivos:** todos os efeitos mantêm consistência visual entre teclado, memória RAM, SSD e ventoinhas.
 
 ---
 
 ## ✨ Recursos
 
 - **Pronto para usar ao abrir:** já vem no modo **Unificado (OpenRGB + Nativo)** como padrão, com o **OpenRGB 1.1** portátil embutido iniciando automaticamente em segundo plano — seus dispositivos aparecem em poucos segundos, sem precisar ativar nada nas Configurações.
-- **15 efeitos de iluminação:** Cor fixa, Respiração, Noite estrelada, Apagado, Ciclo suave, Onda arco-íris, Aurora, Cometa, Visor, Tempestade, Chuva, Brasa, Batimento, Gradiente fixo e Modo Cinema.
+- **23 efeitos de iluminação (com suporte a 2ª cor):** Cor fixa, Respiração, Noite estrelada, Apagado, Ciclo suave, Onda arco-íris, Aurora, Cometa, Visor, Tempestade, Chuva, Brasa, Batimento, Gradiente fixo, Modo Cinema, Dividido, Onda dupla, Pulso central, Matrix, Chama, Alternado, Confete e Radar duplo.
 - **Perfis personalizáveis:** salve suas combinações favoritas — o último perfil utilizado é restaurado automaticamente sempre que o NetoRGB abre.
 - **Automações:** escolha um perfil para cada jogo ou programa e defina um horário para apagar os LEDs ou trocar de perfil.
 - **Controle por voz com Alexa (opcional):** integração via **Sinric Pro** (desligada por padrão) para ligar, desligar, mudar cor e brilho dos LEDs por voz. Suas chaves ficam criptografadas apenas no seu PC usando Windows DPAPI.
@@ -57,22 +57,22 @@ Baixe a versão mais recente na aba **[Releases](../../releases/latest)**:
 
 | Versão | Arquivo | Recomendado para |
 | :--- | :--- | :--- |
-| **Instalador (Windows 64-bit)** | `NetoRGB-Setup-10.1.3-x64.exe` | Quem quer instalar normalmente com atalho pronto e suporte opcional à memória RAM RGB |
-| **Portátil (ZIP)** | `NetoRGB-10.1.3-Portatil-x64.zip` | Quem prefere só extrair e abrir, sem instalar nada |
+| **Instalador (Windows 64-bit)** | `NetoRGB-Setup-10.2.0-x64.exe` | Quem quer instalar normalmente com atalho pronto e suporte opcional à memória RAM RGB |
+| **Portátil (ZIP)** | `NetoRGB-10.2.0-Portatil-x64.zip` | Quem prefere só extrair e abrir, sem instalar nada |
 
 ### Conferindo a integridade (SHA-256)
 Todo Release inclui o arquivo `SHA256SUMS.txt`. Para conferir o hash do arquivo baixado no PowerShell:
 
 ```powershell
-Get-FileHash .\NetoRGB-Setup-10.1.3-x64.exe -Algorithm SHA256
+Get-FileHash .\NetoRGB-Setup-10.2.0-x64.exe -Algorithm SHA256
 ```
 
-Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos da v10.1.3 são:
+Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos da v10.2.0 são:
 
 | Arquivo | SHA-256 |
 | :--- | :--- |
-| `NetoRGB-Setup-10.1.3-x64.exe` | `da230da8c13dd20cbed23b30e4a3fd3efb4f5275ec3e85b18d018cc8ccc13148` |
-| `NetoRGB-10.1.3-Portatil-x64.zip` | `910896c70447f674546e149574686c013bd69725e871b40c133f1494dc98ac84` |
+| `NetoRGB-Setup-10.2.0-x64.exe` | `82a22e1f80c12a2f3fc8d11d44e5fee374b702b416d9a4f588c14e20881eb2a6` |
+| `NetoRGB-10.2.0-Portatil-x64.zip` | `bc6bd1e3711b469adaa13f020fa564af2aeb5594f32fd5f0a8b0e85287f9be27` |
 
 > **Aviso do Windows (SmartScreen e Smart App Control):** baixe o NetoRGB apenas pela página oficial de **[Releases](../../releases/latest)** e confira o hash **SHA-256** antes de executar. Como o programa é grátis, independente e não possui certificado digital pago, o Windows pode exibir a tela *"O Windows protegeu o computador"* — após confirmar que o arquivo veio da fonte oficial e que o SHA-256 bate, você pode clicar em **Mais informações** → **Executar assim mesmo**. Em PCs com o **Smart App Control** do Windows 11 ligado no modo de imposição, o Windows pode bloquear aplicativos sem certificado pago por completo.
 
@@ -85,12 +85,12 @@ Compare o código exibido com o valor listado em `SHA256SUMS.txt`. Os códigos d
 > **Usa memória RAM RGB?** HWiNFO, AIDA64, FanControl e CPU-Z também atrapalham. O NetoRGB pausa só a RAM e retoma quando você os fecha.
 
 ### Opção 1: Instalador (`.exe`)
-1. Baixe `NetoRGB-Setup-10.1.3-x64.exe` na aba **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB-Setup-10.2.0-x64.exe` na aba **[Releases](../../releases/latest)**.
 2. Execute o instalador e siga os passos na tela.
 3. Abra o **NetoRGB** pelo atalho criado e aguarde alguns segundos — o OpenRGB incluído inicia sozinho e detecta seus dispositivos automaticamente.
 
 ### Opção 2: Versão Portátil (`.zip`)
-1. Baixe `NetoRGB-10.1.3-Portatil-x64.zip` na página oficial de **[Releases](../../releases/latest)**.
+1. Baixe `NetoRGB-10.2.0-Portatil-x64.zip` na página oficial de **[Releases](../../releases/latest)**.
 2. Confira o hash **SHA-256** do arquivo baixado (comparando com a tabela acima ou com `SHA256SUMS.txt`).
 3. Se o Windows bloquear o arquivo baixado, clique com o botão direito no `.zip` → **Propriedades** → marque **Desbloquear** → **OK**.
 4. Extraia tudo para uma pasta comum (ex.: `Documentos` ou `Área de Trabalho`) e abra `NetoRGB9.exe` *(não abra de dentro do ZIP sem extrair antes)*.
@@ -149,7 +149,7 @@ As chaves ficam criptografadas pelo Windows (DPAPI) só no seu PC e nunca são e
 <details>
 <summary><b>Por que não usar só o OpenRGB?</b></summary>
 
-O OpenRGB é ótimo e é ele que conversa com a maior parte do hardware por baixo do NetoRGB. A diferença é o jeito de usar: o NetoRGB já traz o OpenRGB 1.1 e inicia ele sozinho em segundo plano, tem uma tela mais simples em português, 15 efeitos prontos, perfis, controle por voz via Alexa, atalho na bandeja para apagar ou restaurar os LEDs e aviso quando outro programa de RGB está rodando.
+O OpenRGB é ótimo e é ele que conversa com a maior parte do hardware por baixo do NetoRGB. A diferença é o jeito de usar: o NetoRGB já traz o OpenRGB 1.1 e inicia ele sozinho em segundo plano, tem uma tela mais simples em português, 23 efeitos prontos com 2ª cor, perfis, controle por voz via Alexa, atalho na bandeja para apagar ou restaurar os LEDs e aviso quando outro programa de RGB está rodando.
 
 Se você gosta de ajustar tudo em detalhe, o OpenRGB sozinho pode ser melhor para você. Se quer abrir e usar, o NetoRGB foi feito para isso.
 
